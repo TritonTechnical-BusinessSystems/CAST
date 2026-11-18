@@ -24,7 +24,7 @@ interface Row {
  * unambiguous (bcrypt hashes always start with `$2`, never with `R`) and,
  * unlike a bare empty string, time-bound and auditable. Set ONLY by a human
  * admin action outside this app (a direct DB update, see
- * knowledge/architecture/cast-web-app-auth.md) when the account holder is
+ * knowledge/areas/cast-web-app-auth.md) when the account holder is
  * locked out and needs back in without knowing the current password — NEVER
  * automatically by this app's own code (see `seedBreakGlass` below; a first
  * version of this auto-armed it on every unattended first boot, which a
@@ -132,7 +132,7 @@ export function verifyLocalPassword(username: string, password: string): boolean
  * Without `CAST_BREAKGLASS_PASSWORD`, this seeds a REAL (unknown, unlogged)
  * random password — the account is effectively locked until someone runs
  * the SAME manual recovery procedure any locked-out local account uses
- * (knowledge/architecture/cast-web-app-auth.md). That's deliberate, not a
+ * (knowledge/areas/cast-web-app-auth.md). That's deliberate, not a
  * bug: this app's own code must NEVER auto-arm the reset-pending bypass
  * unattended. A first version of this function did exactly that — armed a
  * live `RESET_PENDING:` window on every fresh boot / recreated data volume /
@@ -158,7 +158,7 @@ export function seedBreakGlass(): void {
     console.log(
       '[cast-api] Break-glass "TritonAdmin" seeded with an unknown, unlogged password — nothing can sign in yet. ' +
         "To bootstrap access, run the same manual reset procedure any locked-out local account uses " +
-        "(knowledge/architecture/cast-web-app-auth.md) — an admin arms a time-bound window and signs in within it.",
+        "(knowledge/areas/cast-web-app-auth.md) — an admin arms a time-bound window and signs in within it.",
     );
   }
 }

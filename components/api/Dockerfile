@@ -82,7 +82,7 @@ COPY components/deploy-monitor/server.js components/deploy-monitor/server.js
 COPY components/deploy-monitor/public components/deploy-monitor/public
 # Read directly by routes/health.ts (System Health "Application" card) — kept
 # out of the `deps` stage so bumping the build number doesn't bust its cache.
-COPY version.json ./
+COPY build-info.json ./
 
 # Everything except the bind-mounted .data dir (host-owned at deploy time,
 # fixed up by entrypoint.sh on every container start instead) can be owned by

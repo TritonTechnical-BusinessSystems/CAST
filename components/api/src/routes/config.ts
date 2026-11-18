@@ -1,7 +1,7 @@
 /**
  * Extension configuration API. Authors the config the browser extension
  * consumes, validated against the shared @cast/config-schema so the contract
- * can't drift (knowledge/decisions/0005).
+ * can't drift (knowledge/decisions/0006).
  *
  * TODO(INIT-0008): persist config (currently in-memory) and add the publish
  * step that pushes it to the extension's artifacts host (INIT-0001).

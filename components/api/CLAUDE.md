@@ -13,7 +13,7 @@ Express + TypeScript (run via tsx). Invariants for work here:
 - **The extension config is validated against `@cast/config-schema`** on the
   way in (`routes/config.ts`). Never accept unvalidated config; never fork the
   schema shape.
-- **Naming follows the lexicon** (`knowledge/conventions/naming-lexicon.md`):
+- **Naming follows the lexicon** (`knowledge/naming-lexicon.md`):
   Vessel, IMO Number, Navigational Status, Target Location, CAST Users, Local
   Account.
 - **Stubs are marked.** In-memory config, the empty local-account store, and

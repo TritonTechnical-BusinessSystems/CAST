@@ -229,7 +229,7 @@ export function TrackingConfig() {
           ) : (
             <div className="col gap-4">
               {/* aisstream caps a live subscription at 50 vessels, so the tracked set splits
-                  into two tiers — knowledge/architecture/vessel-location-updating-aisstream.md §3.6 */}
+                  into two tiers — knowledge/areas/vessel-location-updating-aisstream.md §3.6 */}
               <p className="muted text-sm">
                 aisstream caps a live subscription at 50 vessels. A vessel needs a Vessel Site to write results to —
                 resolved automatically in the background (see Tier refresh above).

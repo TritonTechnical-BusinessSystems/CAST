@@ -55,17 +55,17 @@ router.get("/integration-metrics", requirePermission("system.read"), (_req, res)
 // CAST_VERSION/CAST_BUILD env vars were never actually set anywhere (not in
 // docker-compose.yml, not in either Dockerfile) — this silently always
 // reported the "dev"/"0.1.0.0" fallback in production, disagreeing with the
-// rail footer's real __APP_VERSION__/__APP_BUILD__. Read version.json
+// rail footer's real __APP_VERSION__/__APP_BUILD__. Read build-info.json
 // directly instead, matching how the web app's vite.config.ts does it.
 const REPO_ROOT = resolve(process.cwd(), "..", ".."); // container cwd = /app/components/api
 let BUILD = "unknown";
 let VERSION = "unknown";
 try {
-  const ver = JSON.parse(readFileSync(join(REPO_ROOT, "version.json"), "utf8")) as { version: string; build: string };
+  const ver = JSON.parse(readFileSync(join(REPO_ROOT, "build-info.json"), "utf8")) as { version: string; build: string };
   VERSION = ver.version;
   BUILD = ver.build;
 } catch {
-  console.warn("[health] version.json not found — reporting version/build as unknown");
+  console.warn("[health] build-info.json not found — reporting version/build as unknown");
 }
 
 router.get("/full", requirePermission("system.read"), async (_req, res) => {

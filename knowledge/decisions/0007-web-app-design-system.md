@@ -1,9 +1,13 @@
+---
+status: active
+read-when: Changing the web app's palette, token names, the `ui/` primitive approach or dark mode.
+related: [../design-rules.md, 0006-web-app-stack-vite-react-express.md]
+updated: 2026-11-18
+---
+
 # ADR 0007 — CAST web app design system
 
-**Status:** Accepted · 2026-07-23
-**Related:** `../architecture/design-system.md`, `0006-web-app-stack-vite-react-express.md`
-
-## Context
+## Why
 CAST needs a consistent UI. Two org references were studied:
 - **Logistics Coordinator** — Vite+React, plain CSS + `:root` tokens, light-only,
   Triton blue `#0071BC` + charcoal `#303336` rail, Open Sans + Inter. Clean, but its
@@ -16,12 +20,12 @@ The user asked to align with LC visually and apply SOC's lessons.
 
 ## Decision
 1. **Adopt LC's palette values** (Triton blue, charcoal rail, Open Sans + Inter) — no
-   third Triton style. CAST's mockup navy/teal is retired.
+   third Triton style. CAST does not use the mockup's navy/teal.
 2. **Define CAST's own token names** — intentional, semantic (job-named),
    theme-invariant. Not inherited from LC unexamined.
 3. **Deliver via React primitives** (`ui/`, SOC's good pattern) applying centralized
    component classes — NOT per-feature classes. A primitive is harder to bypass.
-4. **Write governance first** (`../architecture/design-system.md`): tokens-only,
+4. **Write governance first** (`../design-rules.md`): tokens-only,
    reusable-first, no per-feature classes, no non-dynamic inline styles.
 5. **Light ships now; dark built-ready** as a populated `:root[data-theme="dark"]`
    override, flipped on later.

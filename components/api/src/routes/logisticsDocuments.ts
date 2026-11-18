@@ -1,7 +1,7 @@
 /**
  * Logistics Phase 3: Document generation (Commercial Invoice / Packing
  * List). Architecture ported exactly from LC's `documents.py` +
- * `pdf_service.py` (`knowledge/architecture/logistics-packing-shipping-behavior-spec.md`
+ * `pdf_service.py` (`knowledge/areas/logistics-packing-shipping-behavior-spec.md`
  * §8-9): the PDF is the live `CommercialInvoice`/`PackingList` React
  * component, rendered headlessly by Playwright against this same app's own
  * `/print/ci|pl/:id` routes — not a separate template. The `documents`

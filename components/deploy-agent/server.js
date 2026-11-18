@@ -194,7 +194,7 @@ async function performUpdateCheck() {
   const currentCommit = await git(["rev-parse", "--short", "HEAD"]);
   const commitsBehind = Number(await git(["rev-list", "--count", "HEAD..origin/main"])) || 0;
 
-  const current = JSON.parse(fs.readFileSync(path.join(APP_DIR, "version.json"), "utf8"));
+  const current = JSON.parse(fs.readFileSync(path.join(APP_DIR, "build-info.json"), "utf8"));
 
   let availableVersion = null;
   let availableBuild = null;
@@ -204,7 +204,7 @@ async function performUpdateCheck() {
     try {
       // Reads the file out of the remote-tracking ref directly -- does NOT
       // check anything out, so the running deploy is untouched either way.
-      const available = JSON.parse(await git(["show", "origin/main:version.json"]));
+      const available = JSON.parse(await git(["show", "origin/main:build-info.json"]));
       // Coerced to string-or-null explicitly (security review, 2026-08-21) --
       // this JSON comes from a file on origin/main, which this process
       // doesn't control the shape of. A non-string here would otherwise flow
@@ -214,10 +214,10 @@ async function performUpdateCheck() {
       availableVersion = typeof available.version === "string" ? available.version : null;
       availableBuild = typeof available.build === "string" ? available.build : null;
     } catch (e) {
-      // origin/main having no readable version.json shouldn't hide the fact
+      // origin/main having no readable build-info.json shouldn't hide the fact
       // that there ARE new commits -- report the count, just without version
       // labels for them.
-      console.warn(`[deploy-agent] could not read origin/main's version.json: ${e.message}`);
+      console.warn(`[deploy-agent] could not read origin/main's build-info.json: ${e.message}`);
     }
   }
 

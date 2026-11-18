@@ -2,7 +2,7 @@
  * CAST component classes — the visual contracts the src/ui/ React primitives
  * apply. Feature code must NOT add new component classes here or elsewhere; it
  * composes the primitives. Add a class here only when adding a shared primitive.
- * All values come from tokens.css. See knowledge/architecture/design-system.md.
+ * All values come from tokens.css. See knowledge/design-rules.md.
  */
 
 /* ===================== App shell ===================== */

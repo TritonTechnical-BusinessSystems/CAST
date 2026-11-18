@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Unattended GA-only auto-update: check out the latest General-Availability
 # release tag and redeploy. Driven by cast-autoupdate.timer. "GA only" = product
-# version tags vMAJOR.MINOR.PATCH.CORRECTION with NO pre-release suffix ('-').
+# version tags vMAJOR.MINOR.PATCH with NO pre-release suffix ('-').
 # Pull-based; needs only outbound access to GitHub (which trt-cast-01 has).
 set -euo pipefail
 APP_DIR="${APP_DIR:-/opt/cast/app}"

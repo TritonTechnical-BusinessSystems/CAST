@@ -62,7 +62,7 @@ interface SplitEntry {
  * used for the real ConnectWise write — so what's shown here is exactly what
  * would be written if CW writes were enabled, not a separate description of
  * it. A Tracked Vessel with no Monitoring Tier gets zero AIS coverage under
- * the priority engine (`knowledge/conventions/naming-lexicon.md`), so it can
+ * the priority engine (`knowledge/naming-lexicon.md`), so it can
  * never have position data — deliberately excluded here rather than padding
  * the list with permanently-empty rows.
  */

@@ -68,7 +68,7 @@
   // every existing customization for that component covers it too — nothing else to
   // touch. This shape matches `@cast/config-schema`'s `Skin` type 1:1 (component name ->
   // token values) so the future authoring UI (INIT-0008) edits exactly these names and
-  // never has to know a raw CW selector exists. See knowledge/architecture/
+  // never has to know a raw CW selector exists. See knowledge/areas/
   // browser-extension.md §9.
   //
   // ConnectWise's dashboard-style screens (e.g. "Today") render pod content inside a
@@ -104,7 +104,7 @@
   // Component name -> the token values it renders when the user hasn't customized it.
   // Property names match @cast/config-schema's SkinTokenValues.
   const SKIN_DEFAULT_TOKENS = {
-    // Palette below is Logistics Coordinator's (knowledge/architecture/design-system.md
+    // Palette below is Logistics Coordinator's (knowledge/design-rules.md
     // predates this; LC's own tokens.css is the source) — gray page background, dark
     // gray (not blue-on-white) headers, light-gray rule lines throughout.
     pageBackground: {

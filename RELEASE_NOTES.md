@@ -1,6 +1,12 @@
 # Release Notes
 
-User-facing story of every CAST release, curated from `CHANGELOG.md`. Newest first. Format: `knowledge/conventions/changelog-and-releases.md`.
+User-facing story of every CAST release, curated from `CHANGELOG.md`. Newest first. Format: the release gateway standard (`F-REL-009`).
+
+---
+
+# What's New in v0.22.3 — November 2026
+
+Nothing changes in how CAST looks or works. Behind the scenes, CAST's version and build numbers now follow the shared release numbering, and its documentation and idea list moved onto the project's own pages and board.
 
 ---
 

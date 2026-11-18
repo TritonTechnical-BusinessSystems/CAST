@@ -8,7 +8,7 @@
  * nothing surfacing that. This computes the signal the System Health tile
  * needs.
  *
- * WHY A SOURCE HASH AND NOT A BUILD NUMBER: `version.json`'s build stamp
+ * WHY A SOURCE HASH AND NOT A BUILD NUMBER: `build-info.json`'s build stamp
  * advances on every publish, most of which don't touch the monitor at all.
  * Comparing build stamps would report the monitor stale after essentially
  * every deploy — a permanent false alarm that would train everyone to ignore

@@ -5,7 +5,7 @@
  * matching the Shipping Request filter), not a local table read — this
  * mirrors LogisticsCoordinator's own design exactly (its local `shipments`
  * table only ever holds one row per ticket the user has actually opened,
- * created lazily). See `knowledge/architecture/...` decisions notes in the
+ * created lazily). See `knowledge/areas/...` decisions notes in the
  * Phase 2 review for the parts of LC's behavior deliberately NOT ported
  * (the dead `Home.jsx` local-table list page, the unused delete button, the
  * unused `status` column on the local row).

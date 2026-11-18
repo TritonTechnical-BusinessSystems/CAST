@@ -3,14 +3,12 @@
 This is the extension's real source location, inside the private CAST
 monorepo — not a separate repo, not a checkout, not a reference
 pointer. It's developed alongside the CAST web app (its sibling
-component) in lockstep, in the same history. Why: `../../knowledge/decisions/0004-monorepo-with-artifacts-only-public-surface.md`
-(supersedes the earlier reference-only-folder / separate-repo plan in
-`../../knowledge/decisions/0003-extension-repo-topology.md`).
+component) in lockstep, in the same history. Why: `../../knowledge/decisions/0004-monorepo-with-artifacts-only-public-surface.md`.
 
 Public-facing name: **CAST**, same brand as the web app (previously "Triton
 View Manager for ConnectWise" during planning).
 
-- **Full design/decision record:** `../../knowledge/architecture/browser-extension.md`
+- **Full design/decision record:** `../../knowledge/areas/browser-extension.md`
 - **Nothing in this folder is ever published as source.** Releases publish
   only CI-generated build output (`.crx`, `update-manifest.xml`, rules
   JSON) to an unlisted public host — see the architecture doc §7 and

@@ -170,7 +170,7 @@ async function mapWithConcurrency<T>(items: T[], limit: number, fn: (item: T) =>
  * resolvable) — a company with a real cached site id is trusted purely
  * locally and never touches CW here (renames don't invalidate it; only a
  * failed write does, once the AIS write path exists — see
- * knowledge/architecture/vessel-location-updating-aisstream.md §3.6).
+ * knowledge/areas/vessel-location-updating-aisstream.md §3.6).
  *
  * When no active "Vessel..." site exists for a company AND
  * `rule.autoCreateVesselSite` is on, this CREATES one

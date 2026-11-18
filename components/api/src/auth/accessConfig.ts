@@ -9,7 +9,7 @@
  *
  * What each role can do is defined in ./permissions.ts.
  * The local break-glass account "TritonAdmin" is always "admin" (not affected by
- * this file). See knowledge/architecture/cast-web-app-auth.md for the full guide.
+ * this file). See knowledge/areas/cast-web-app-auth.md for the full guide.
  */
 import type { Role } from "./permissions";
 

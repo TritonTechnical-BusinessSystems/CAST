@@ -3,7 +3,7 @@
  * Values adopt Triton's Logistics Coordinator palette; names are CAST's own,
  * intentional, job-named (never color-named) and theme-invariant so dark mode is
  * a pure value override. NEVER hardcode a value that belongs here.
- * See knowledge/architecture/design-system.md.
+ * See knowledge/design-rules.md.
  */
 
 :root {

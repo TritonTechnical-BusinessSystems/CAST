@@ -26,7 +26,7 @@ exception where a bit more polish/warmth is warranted, but they must still feel
 of-a-piece with the app.
 
 ## The design system is law (read it every review)
-Read `knowledge/architecture/design-system.md` and
+Read `knowledge/design-rules.md` and
 `components/web/src/styles/tokens.css` at the start of each review. Non-negotiables:
 - **Tokens only.** No raw hex/px for color, spacing, radius, shadow, type —
   everything comes from a `var(--…)`. Flag any literal.
@@ -65,7 +65,7 @@ Read `knowledge/architecture/design-system.md` and
 
 You are not limited to reading source and inferring appearance. You have the
 `mcp__playwright` tool — a real, **isolated** headless Chromium (its own
-profile, `--user-data-dir=/home/matt/.cache/claude-playwright-profile`, on
+profile, `--user-data-dir=/forge/cache/claude-playwright-profile`, on
 this box only). **Rendered evidence beats inference: for any review that
 touches a page, component, or CSS a user would actually see, drive the
 browser to that route and look, as a default step — not something you only do
@@ -74,7 +74,7 @@ fallback for when no runnable instance exists (e.g. reviewing a diff with no
 dev environment available), not the normal path.
 
 There is a **separate** MCP server, `playwright-shared`, that attaches to the
-visible Chrome on FORGE's own xrdp desktop — the one Matt may be watching or
+visible Chrome on the shared xrdp desktop — the one Matt may be watching or
 using. **Never use it.** It is out of scope for this agent; touching it risks
 interrupting or confusing whatever Matt is doing on that shared screen.
 `mcp__playwright` (the isolated one you have) is the only one you should ever

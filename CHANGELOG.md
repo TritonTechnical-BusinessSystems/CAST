@@ -1,14 +1,19 @@
 # Changelog
 
-All notable changes to CAST. Format: `knowledge/conventions/changelog-and-releases.md`.
+All notable changes to CAST. Format: the release gateway standard (`F-REL-009`).
 
-Product version: `MAJOR.MINOR.PATCH.CORRECTION` (MAJOR `0` until `1.0` is declared).
-Build stamp: `YYMM###` (year, month, build # within that month). Each entry carries an ISO-8601 UTC timestamp.
+Product version: `MAJOR.MINOR.PATCH` (MAJOR `0` until `1.0` is declared). Entries up to `v0.22.2` were written with a fourth CORRECTION part (`0.22.2.0`); it reads as part of the patch.
+Build: `YYMMDD###` (year, month, day, build # within that day). Entries up to `v0.22.2` use the earlier `YYMM###`. Each entry carries an ISO-8601 UTC timestamp.
 
 Change types: **Added · Changed · Fixed · Removed · Deprecated · Security**.
 Category tags: `UX · Frontend · Backend · Database · API · Integrations · Design-System · Docs · Security · Performance · Infra`.
 
 ---
+
+## v0.22.3 — build 261118001 — 2026-11-18T10:33:46Z
+### Changed
+- [Infra] The version and build now live in `build-info.json` (was `version.json`) under the release gateway's numbering: a three-part version and a `YYMMDD###` build. The web app, API health, the deploy agent and both Dockerfiles read the new file; `scripts/bump-build.sh` is removed.
+- [Docs] Knowledge follows the shared layout: a router, Tier 2 files (how we build, design rules, naming lexicon), `knowledge/areas/`, and the decision log and ADRs in `knowledge/decisions/`. The idea backlog moved to the project's idea board with its `INIT-` ids.
 
 ## v0.22.2 — build 2608047 — 2026-08-21T21:05:17Z
 

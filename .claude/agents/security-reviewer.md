@@ -5,8 +5,7 @@ description: >
   dependencies (flaws, secret exposure, CVEs, excess attack surface) and renders a
   PASS / BLOCK verdict — it does NOT propose or write fixes, so it stays neutral and
   cannot be persuaded to let concerning code through. CADENCE (user, 2026-07-23): run
-  it on MAJOR or MINOR product-version bumps (per versioning.md's
-  MAJOR.MINOR.PATCH.CORRECTION) and whenever the user explicitly asks — NOT on
+  it on MAJOR or MINOR product-version bumps (per F-REL-002) and whenever the user explicitly asks — NOT on
   PATCH/CORRECTION bumps or routine intermediate commits/deploys, so day-to-day
   iteration stays fast. It identifies; it never remediates. MODEL (user,
   2026-08-21): defaults to Sonnet, not Opus — Opus-tier cost isn't justified for

@@ -1,5 +1,5 @@
 # CAST web app — deploy target: Docker on trt-cast-01
-# (knowledge/architecture/cast-web-app-vm-provisioning.md + cast-web-app-deployment.md).
+# (knowledge/areas/cast-web-app-vm-provisioning.md + cast-web-app-deployment.md).
 # Deploy from the repo root:  docker compose up -d --build
 services:
   # Read-only view of the Docker daemon for System Health's container

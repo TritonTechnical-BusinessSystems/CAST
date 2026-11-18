@@ -13,10 +13,10 @@ RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
     pnpm install --frozen-lockfile --filter @cast/web...
 COPY packages/config-schema packages/config-schema
 COPY components/web components/web
-# version.json changes on EVERY deploy (build number bump) — copied last, right
+# build-info.json changes on EVERY deploy (build number bump) — copied last, right
 # before the one step that actually reads it, so it can't bust pnpm install's
 # cache above on deploys where the lockfile hasn't changed.
-COPY version.json ./
+COPY build-info.json ./
 RUN pnpm --filter @cast/web build
 
 FROM nginx:1.27-alpine
