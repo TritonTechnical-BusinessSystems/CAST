@@ -208,7 +208,7 @@ router.post("/trackingmore/test", requirePermission("integrations.write"), async
   if (!creds) return void res.json({ ok: false, detail: "Not configured" });
   try {
     // Cheapest read-only call that proves the key works (verified live
-    // 2026-08-13, knowledge/areas/shipment-tracking-trackingmore.md §1).
+    // 2026-08-13, docs/architecture/shipment-tracking-trackingmore.md §1).
     // `redirect: "manual"` — fetch's default (`"follow"`) forwards custom
     // headers (only `Authorization` gets stripped on a cross-origin hop per
     // spec), so a redirect anywhere off `api.trackingmore.com` — even to

@@ -363,7 +363,7 @@ automatically within minutes, no separate packaging or install path needed.
 
 Added 2026-08-11, while building the first visual "skin" (full-app restyle,
 modernized after Logistics Coordinator's look — a collaborative, live-iterated
-effort between the user and Claude, not a self-service feature). Independent
+effort between the owner and an AI assistant, not a self-service feature). Independent
 of the hide/show/order/move rule engine (§5): the skin is always-on visual
 restyling, not role/department-scoped structural change, and is applied by
 `applySkin()` in `content.js` on the same debounced re-apply cycle as the

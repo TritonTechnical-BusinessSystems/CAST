@@ -79,7 +79,7 @@ network with working egress. A backup of that DHCP netplan is kept on the box at
 `/root/netplan-backup-dhcp.yaml` if a revert is ever needed.
 
 **Cutover method (for future remote network changes):** the static apply was
-done from `forge` over Tailscale with a *dead-man's-switch* — a detached
+done from the dev machine over Tailscale with a *dead-man's-switch* — a detached
 `systemd-run --on-active=300` timer that would restore the DHCP backup and
 `netplan apply` if not cancelled within 5 minutes, so a lost session self-heals
 without needing the VMware console. The apply itself was scheduled detached
@@ -96,7 +96,7 @@ that can sever the management path.
   static-IP cutover is now low-risk from a "don't lose access" standpoint,
   *as long as the VM's network has the egress Tailscale itself needs*.
 - **SSH:** key-based. `tritonadmin`'s `~/.ssh/authorized_keys` holds the
-  user's Windows key and the dev machine `forge`'s key
+  user's Windows key and the dev machine's key
   (`matt@tritonlaptop`), so the repo's tooling can drive the box directly.
 - **`tritonadmin` has passwordless sudo** via
   `/etc/sudoers.d/tritonadmin-nopasswd` — **deliberately temporary**, kept

@@ -1,7 +1,7 @@
 /**
  * ConnectWise PSA (Manage) REST client — live implementation of CwClient.
  * Auth/base-URL/custom-field pattern mirrors LogisticsCoordinator's proven
- * integration (knowledge/areas/connectwise-api-integration.md).
+ * integration (docs/architecture/connectwise-api-integration.md).
  *
  * SAFETY: every write checks isCwWritesEnabledForInstance() for ITS OWN
  * instance and refuses otherwise — the user gate, toggleable per instance

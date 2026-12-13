@@ -15,7 +15,7 @@ the broader data-sync component (`INIT-0002`).
 The mechanics below are proven — they mirror **LogisticsCoordinator's live CW
 integration** (which is Python/httpx; CAST reimplements the same pattern in
 TypeScript in `components/api/src/connectwise/`). LC reference:
-`/home/matt/projects/Triton/LogisticsCoordinator/CLAUDE.md` §"ConnectWise API
+`/home/matt/projects/Triton/LogisticsCoordinator/AGENTS.md` §"ConnectWise API
 Reference" and `backend/app/services/cw_client.py`, plus the official Postman
 collection.
 

@@ -1,7 +1,7 @@
 ---
 status: active
 read-when: Asking why a product decision was made, or before revisiting one; recording a new decision.
-related: [README.md, ../how-we-build.md]
+related: [README.md, ../rules/how-we-build.md]
 updated: 2026-11-18
 ---
 

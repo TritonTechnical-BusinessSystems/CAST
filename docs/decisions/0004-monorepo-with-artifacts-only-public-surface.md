@@ -1,7 +1,7 @@
 ---
 status: active
 read-when: Deciding where the extension's source lives, what is published publicly for Chrome's auto-update, or how the repo is split.
-related: [0002-extension-never-touches-cw-credentials.md, ../areas/browser-extension.md]
+related: [0002-extension-never-touches-cw-credentials.md, ../architecture/browser-extension.md]
 updated: 2026-11-18
 ---
 
@@ -23,7 +23,7 @@ Two things drive it:
 - (+) No source code, and no browsable repo UI, is ever public — with no loss of update functionality.
 - (+) No submodule/subtree/dual-history coordination tax at all — it is one repo.
 - (−) Requires a release/CI pipeline to build and publish the artifacts — a one-time setup cost, though some form of this exists under every option considered.
-- (−) "Unlisted" is not "access-controlled" — anyone who obtains the exact artifact URL can fetch it. Consistent with the existing threat model (`knowledge/decisions/0002-extension-never-touches-cw-credentials.md`): this content is already low-sensitivity, no credentials.
+- (−) "Unlisted" is not "access-controlled" — anyone who obtains the exact artifact URL can fetch it. Consistent with the existing threat model (`docs/decisions/0002-extension-never-touches-cw-credentials.md`): this content is already low-sensitivity, no credentials.
 
 ## What we don't do
 - **Separate repos** (the extension public and everything else private, plus a reference-only local folder, the config schema as the real coupling point) — "always developed together" is an ongoing requirement, and the coordination tax of sibling repos is what a single monorepo avoids.

@@ -1,13 +1,13 @@
 {
-  "history|knowledge/areas/browser-extension.md|\"previously\"": 1,
-  "history|knowledge/areas/browser-extension.md|\"superseded\"": 1,
-  "history|knowledge/areas/browser-extension.md|\"was\" note": 1,
-  "history|knowledge/areas/cast-web-app-vm-provisioning.md|\"was\" note": 1,
-  "history|knowledge/areas/logistics-documents-behavior-spec.md|\"no longer\"": 2,
-  "history|knowledge/areas/logistics-documents-behavior-spec.md|\"superseded\"": 1,
-  "history|knowledge/areas/vessel-location-updating-aisstream.md|\"no longer\"": 1,
-  "history|knowledge/areas/vessel-location-updating-aisstream.md|\"superseded\"": 1,
-  "history|knowledge/areas/vessel-location-updating-aisstream.md|\"was\" note": 1,
-  "history|knowledge/areas/vessel-location-updating-history.md|\"previously\"": 3,
-  "history|knowledge/areas/vessel-location-updating-history.md|\"superseded\"": 2
+  "history|docs/architecture/browser-extension.md|\"previously\"": 1,
+  "history|docs/architecture/browser-extension.md|\"superseded\"": 1,
+  "history|docs/architecture/browser-extension.md|\"was\" note": 1,
+  "history|docs/architecture/cast-web-app-vm-provisioning.md|\"was\" note": 1,
+  "history|docs/architecture/logistics-documents-behavior-spec.md|\"no longer\"": 2,
+  "history|docs/architecture/logistics-documents-behavior-spec.md|\"superseded\"": 1,
+  "history|docs/architecture/vessel-location-updating-aisstream.md|\"no longer\"": 1,
+  "history|docs/architecture/vessel-location-updating-aisstream.md|\"superseded\"": 1,
+  "history|docs/architecture/vessel-location-updating-aisstream.md|\"was\" note": 1,
+  "history|docs/architecture/vessel-location-updating-history.md|\"previously\"": 3,
+  "history|docs/architecture/vessel-location-updating-history.md|\"superseded\"": 2
 }

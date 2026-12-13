@@ -1,18 +1,26 @@
 {
   "canon": {
+    "dirs": [
+      "docs/rules",
+      "docs/decisions",
+      "docs/architecture"
+    ],
+    "router": "AGENTS.md",
+    "areaDir": "docs/architecture/",
     "tier2": [
-      "knowledge/how-we-build.md",
-      "knowledge/design-rules.md",
-      "knowledge/naming-lexicon.md"
+      "docs/rules/how-we-build.md",
+      "docs/rules/design-rules.md",
+      "docs/rules/naming-lexicon.md"
     ]
   },
   "budgets": {
     "files": {
-      "knowledge/naming-lexicon.md": 2000
+      "docs/rules/naming-lexicon.md": 2000
     }
   },
   "rules": {
-    "areaDir": "knowledge/rules"
+    "dir": "docs/rules/register",
+    "areaDir": "docs/rules/register"
   },
   "tokens": {
     "uiPaths": [

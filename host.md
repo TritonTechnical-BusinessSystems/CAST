@@ -2,10 +2,10 @@
 
 Snapshot of the live server this app runs on, gathered directly via SSH (not
 inferred). Update by re-running the commands below rather than editing
-numbers by hand. See `knowledge/areas/cast-web-app-vm-provisioning.md`
+numbers by hand. See `docs/architecture/cast-web-app-vm-provisioning.md`
 for connection details (IP, user, SSH key, network config) — this file is the
 live-usage companion to that provisioning record, same pairing as
-LogisticsCoordinator's `host.md` alongside its `CLAUDE.md`.
+LogisticsCoordinator's `host.md` alongside its `AGENTS.md`.
 
 ## Identity
 

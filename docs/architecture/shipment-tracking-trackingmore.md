@@ -1,7 +1,7 @@
 ---
 status: active
 read-when: Building or changing Shipment Tracking (INIT-0018) — the TrackingMore integration, the inbound (PO) or outbound (ticket) sync flow, the carrier code mapping, or the Carrier Status write-back.
-related: [connectwise-api-integration.md, vessel-location-updating-aisstream.md, ../naming-lexicon.md, ../decisions/0002-extension-never-touches-cw-credentials.md]
+related: [connectwise-api-integration.md, vessel-location-updating-aisstream.md, ../rules/naming-lexicon.md, ../decisions/0002-extension-never-touches-cw-credentials.md]
 updated: 2026-08-13
 ---
 
@@ -131,7 +131,7 @@ most relevant date/event:
 
 **"In Transit," not "En Route"** (decided 2026-08-13) — matches TrackingMore's own
 `InTransit` status almost verbatim (no interpretive gap) and is the term already on every
-carrier's own tracking page. Canonical — see `../naming-lexicon.md`.
+carrier's own tracking page. Canonical — see `../rules/naming-lexicon.md`.
 
 ### 2.3 PO status lifecycle
 

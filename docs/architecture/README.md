@@ -1,7 +1,7 @@
 ---
 status: active
 read-when: Adding an area file.
-related: [../rules/README.md]
+related: [../rules/register/README.md]
 updated: 2026-11-18
 ---
 

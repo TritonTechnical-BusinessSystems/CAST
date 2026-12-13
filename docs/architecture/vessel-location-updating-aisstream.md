@@ -1,7 +1,7 @@
 ---
 status: active
 read-when: Designing or building Vessel Location Updating (INIT-0012): the AIS data source, where the key lives, the API model, the design consequences, and the built pipeline up to 2026-08-11.
-related: [vessel-location-updating-history.md, cast-web-app-mockup.md, cast-web-app-vm-provisioning.md, ../decisions/0002-extension-never-touches-cw-credentials.md, ../naming-lexicon.md]
+related: [vessel-location-updating-history.md, cast-web-app-mockup.md, cast-web-app-vm-provisioning.md, ../decisions/0002-extension-never-touches-cw-credentials.md, ../rules/naming-lexicon.md]
 updated: 2026-08-18
 ---
 
@@ -19,7 +19,7 @@ the design consequences that follow — read before building the pipeline.
 
 ## 1. Credentials — where the key lives
 
-- API key is a **server-side secret** (`knowledge/decisions/0002`). It lives in
+- API key is a **server-side secret** (`docs/decisions/0002`). It lives in
   the encrypted `secrets` store (2026-08-20 — moved off `.env`, editable in-app
   on the Integrations page, same pattern as ConnectWise's per-instance
   credentials): `components/api/src/integrations/simpleCreds.ts`
@@ -27,7 +27,7 @@ the design consequences that follow — read before building the pipeline.
   `vessels/aisListener.ts` (`AISSTREAM_SLOT`, `AISSTREAM_DEFAULT_WS_URL`,
   `aisstreamConfigured()`). Saving a key calls `startAisListener()` directly,
   so it takes effect immediately — no redeploy needed. **Never** in the SPA,
-  in `knowledge/`, or in `.env.example`.
+  in `docs/`, or in `.env.example`.
 - Get/rotate a key at <https://aisstream.io> (free, GitHub sign-in); enter the
   new key on the Integrations page. The WS URL is host-allowlisted
   (`assertValidAisstreamUrl`, must be an `aisstream.io` host over `wss://`) —

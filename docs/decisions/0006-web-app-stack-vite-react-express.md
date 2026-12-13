@@ -1,7 +1,7 @@
 ---
 status: active
 read-when: Choosing or changing the web app's stack: framework, backend, auth, monorepo tooling or deploy shape.
-related: [../areas/cast-web-app-mockup.md, ../areas/cast-web-app-vm-provisioning.md, 0004-monorepo-with-artifacts-only-public-surface.md]
+related: [../architecture/cast-web-app-mockup.md, ../architecture/cast-web-app-vm-provisioning.md, 0004-monorepo-with-artifacts-only-public-surface.md]
 updated: 2026-11-18
 ---
 

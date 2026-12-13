@@ -1,6 +1,6 @@
 /**
  * Server configuration from the environment. Secrets are server-side only
- * (knowledge/decisions/0002). See .env.example.
+ * (docs/decisions/0002). See .env.example.
  */
 import "dotenv/config";
 import { getSetting, setSetting } from "./store/secretStore";
@@ -77,7 +77,7 @@ export const config = {
    * ConnectWise PSA (Manage) REST API — INIT-0002 / 0012 / 0014. CAST's
    * credentialed CW read+write path; creds server-side only (decisions/0002).
    * Pattern mirrors LogisticsCoordinator's live integration —
-   * knowledge/areas/connectwise-api-integration.md.
+   * docs/architecture/connectwise-api-integration.md.
    *
    * NOTE: `CW_BASE_URL`/`CW_COMPANY`/`CW_PUBLIC_KEY`/`CW_PRIVATE_KEY`/
    * `CW_CLIENT_ID` env vars are read by nothing anymore (removed 2026-08-19,

@@ -1,7 +1,7 @@
 ---
 status: active
 read-when: Deciding whether the browser extension may hold a ConnectWise credential, call ConnectWise's API or replay its private wire protocol.
-related: [../areas/browser-extension.md, 0004-monorepo-with-artifacts-only-public-surface.md]
+related: [../architecture/browser-extension.md, 0004-monorepo-with-artifacts-only-public-surface.md]
 updated: 2026-11-18
 ---
 

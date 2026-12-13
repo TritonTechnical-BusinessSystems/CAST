@@ -19,7 +19,7 @@ export interface ContainerInfo {
 }
 
 // Short — this renders as a table cell, not a paragraph. Longer explanation
-// of each service lives in knowledge/areas/cast-web-app-deployment.md.
+// of each service lives in docs/architecture/cast-web-app-deployment.md.
 const PURPOSE: Record<string, string> = {
   api: "Express backend — auth, ConnectWise, vessel sync",
   web: "nginx — serves the SPA, proxies /api",

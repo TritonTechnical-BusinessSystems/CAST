@@ -1,7 +1,7 @@
 /**
  * aisstream.io WS listener (INIT-0012 §3, "Phase A" — listener + latest-
  * position cache; the CW write-back is a separate later phase). Protocol
- * per knowledge/areas/vessel-location-updating-aisstream.md §2: a
+ * per docs/architecture/vessel-location-updating-aisstream.md §2: a
  * subscription message (APIKey + BoundingBoxes, optional MMSI filter) must
  * be sent within 3s of connecting; subsequent subscribe messages update the
  * filter (swap-and-replace, throttled to 1/s server-side).
@@ -452,7 +452,7 @@ export function restartAisListenerForNewCreds(): void {
  * auth endpoint — the subscribe protocol IS the auth check: an invalid key
  * gets the connection closed immediately after subscribing, a valid key
  * stays open (confirmed live during the 2026-08 outage investigation, see
- * knowledge/areas/vessel-location-updating-aisstream.md §4 — "an
+ * docs/architecture/vessel-location-updating-aisstream.md §4 — "an
  * intentionally invalid key is closed immediately, a valid key stays
  * connected"). So: open a short-lived connection with a single-MMSI filter
  * (avoids pulling any real traffic), subscribe, and see which one happens

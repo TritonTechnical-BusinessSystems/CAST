@@ -9,7 +9,9 @@
     "build": "turbo build",
     "dev": "turbo dev --filter=@cast/api --filter=@cast/web",
     "typecheck": "turbo typecheck",
-    "test": "turbo test"
+    "test": "turbo test",
+    "check": "node tools/canon/check.mjs",
+    "prepare": "git config core.hooksPath .githooks || true"
   },
   "devDependencies": {
     "turbo": "^2.0.0",

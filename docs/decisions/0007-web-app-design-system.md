@@ -1,7 +1,7 @@
 ---
 status: active
 read-when: Changing the web app's palette, token names, the `ui/` primitive approach or dark mode.
-related: [../design-rules.md, 0006-web-app-stack-vite-react-express.md]
+related: [../rules/design-rules.md, 0006-web-app-stack-vite-react-express.md]
 updated: 2026-11-18
 ---
 
@@ -25,7 +25,7 @@ The user asked to align with LC visually and apply SOC's lessons.
    theme-invariant. Not inherited from LC unexamined.
 3. **Deliver via React primitives** (`ui/`, SOC's good pattern) applying centralized
    component classes — NOT per-feature classes. A primitive is harder to bypass.
-4. **Write governance first** (`../design-rules.md`): tokens-only,
+4. **Write governance first** (`../rules/design-rules.md`): tokens-only,
    reusable-first, no per-feature classes, no non-dynamic inline styles.
 5. **Light ships now; dark built-ready** as a populated `:root[data-theme="dark"]`
    override, flipped on later.

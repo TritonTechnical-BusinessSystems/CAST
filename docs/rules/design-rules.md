@@ -1,7 +1,7 @@
 ---
 status: active
 read-when: Writing or reviewing ANY CAST web UI — a screen, a component, or a style: the tokens, the `ui/` primitives and the rules for adding either.
-related: [how-we-build.md, decisions/0007-web-app-design-system.md, areas/cast-web-app-mockup.md, naming-lexicon.md]
+related: [how-we-build.md, ../decisions/0007-web-app-design-system.md, ../architecture/cast-web-app-mockup.md, naming-lexicon.md]
 updated: 2026-11-18
 ---
 

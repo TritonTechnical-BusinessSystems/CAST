@@ -1,7 +1,0 @@
-# One "<glob>  <reason>" per line. Paths listed here skip the default guard patterns (never the strict ones).
-host.md  the deploy host's own Tailscale address
-knowledge/areas/cast-web-app-vm-provisioning.md  the deploy host's own Tailscale address
-.claude/agents/ux-designer.md  the deploy host's Tailscale address, used to verify the live site
-knowledge/areas/connectwise-api-integration.md  points at the sibling project's local docs the integration was copied from
-components/deploy-monitor/server.js  "forge" here is the verb (to forge a session), not the platform
-CHANGELOG.md  release history; an old entry names the shared desktop at the time

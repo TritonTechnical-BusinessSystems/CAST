@@ -4,7 +4,7 @@
  * CAST's write path into ConnectWise goes through this interface —
  * `ManageCwClient` (CW PSA REST) is the only implementation now that real
  * keys are issued for every real instance. CW credentials live server-side
- * only (knowledge/decisions/0002) — never in the SPA, never in the browser.
+ * only (docs/decisions/0002) — never in the SPA, never in the browser.
  */
 
 import { ManageCwClient } from "./manageClient";

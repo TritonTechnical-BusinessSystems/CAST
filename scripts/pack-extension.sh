@@ -7,7 +7,7 @@
 # (cijknnchejganljdmpdmdkajcmknmdpp), so self-update keeps working.
 #
 # Requires: the signing key at components/browser-extension/.keys/cast-ext-signing.pem
-# (gitignored; backed up on forge + /opt/cast/keys), Node, and network for crx3.
+# (gitignored; backed up in 1Password and at /opt/cast/keys), Node, and network for crx3.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 EXT="$ROOT/components/browser-extension"

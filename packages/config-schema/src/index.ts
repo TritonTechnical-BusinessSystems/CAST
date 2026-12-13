@@ -4,10 +4,10 @@
  * Single source of truth for the rules/config JSON that the CAST web app
  * AUTHORS and the CAST browser extension CONSUMES. Both sides validate
  * against this one definition so the contract can't drift — the reason CAST
- * is a monorepo (see knowledge/decisions/0004 and 0006).
+ * is a monorepo (see docs/decisions/0004 and 0006).
  *
- * Design basis: knowledge/areas/browser-extension.md §5-6.
- * Terms follow knowledge/naming-lexicon.md.
+ * Design basis: docs/architecture/browser-extension.md §5-6.
+ * Terms follow docs/rules/naming-lexicon.md.
  *
  * NOTE: the expected-pod portion of the schema is not finalized — see
  * INIT-0004. Treat `expectedPods` below as a first candidate shape.
@@ -74,7 +74,7 @@ export type RoleConfig = z.infer<typeof RoleConfig>;
  * only ever sees the canonical name and its token values, never raw
  * selectors, so the customization UI (INIT-0008) never has to show CSS.
  * Left open (not an enum): new components get discovered as more CW screens
- * are covered — see knowledge/areas/browser-extension.md §9.
+ * are covered — see docs/architecture/browser-extension.md §9.
  */
 export const SkinComponentName = z.string().min(1);
 

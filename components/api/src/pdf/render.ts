@@ -3,7 +3,7 @@
  * live SPA's own `/print/ci/:id` / `/print/pl/:id` routes and screenshots
  * them to PDF. Ported exactly from LC's `pdf_service.py`
  * (`render_commercial_invoice_via_react`/`render_packing_list_via_react`,
- * documented in `knowledge/areas/logistics-packing-shipping-behavior-spec.md`
+ * documented in `docs/architecture/logistics-packing-shipping-behavior-spec.md`
  * §8.3): the PDF is not a separate template, it's the same interactive
  * `CommercialInvoice`/`PackingList` React component rendered headlessly
  * with `printMode=true` — any visual change to that component applies to

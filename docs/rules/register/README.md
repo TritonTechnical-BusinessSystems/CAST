@@ -1,7 +1,7 @@
 ---
 status: active
 read-when: Looking for a rule, or adding, changing or retiring one.
-related: [../decisions/README.md]
+related: [../../decisions/README.md]
 updated: 2026-11-18
 ---
 

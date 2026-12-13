@@ -1,7 +1,7 @@
 ---
 status: active
 read-when: Questioning why a foundational choice was made, or recording one.
-related: [log.md, ../rules/README.md]
+related: [log.md, ../rules/register/README.md]
 updated: 2026-11-18
 ---
 
