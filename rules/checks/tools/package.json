@@ -1,0 +1,11 @@
+{
+  "name": "rules-tools",
+  "version": "2.1.0",
+  "private": true,
+  "description": "The pinned linters the project checks run: Stylelint for styles, markdownlint-cli2 for Markdown, js-yaml for frontmatter. Vale and lychee are binaries, pinned in pins.json. Installed beside the project, never a project dependency.",
+  "dependencies": {
+    "js-yaml": "5.5.0",
+    "markdownlint-cli2": "0.24.2",
+    "stylelint": "17.16.0"
+  }
+}

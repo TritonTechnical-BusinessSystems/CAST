@@ -1,8 +1,5 @@
 ---
-status: active
-read-when: Before writing, testing or releasing any code: the stack, the commands, where code lives and which paths are shared.
-related: [design-rules.md, naming-lexicon.md, ../decisions/0006-web-app-stack-vite-react-express.md, ../architecture/cast-web-app-deployment.md]
-updated: 2026-11-18
+read-when: "Before writing, testing or releasing any code: the stack, the commands, where code lives and which paths are shared."
 ---
 
 # How we build
@@ -13,7 +10,7 @@ Code follows the shared building standard (`F-BLD`); this file holds only what i
 ## Commands
 
 | Task | Command |
-|---|---|
+| --- | --- |
 | Install | `pnpm install` (`better-sqlite3` and `esbuild` build native code, so a C++ toolchain is needed) |
 | Run the web app and API for development | `pnpm dev` (Vite on 5173 proxies `/api` to the API on 3001) |
 | Typecheck, build, test | `pnpm typecheck`, `pnpm build`, `pnpm test` (turbo runs each package's script) |
@@ -27,7 +24,7 @@ The version and build are in `build-info.json`; the release gateway numbers each
 ## Where code lives
 
 | Path | What |
-|---|---|
+| --- | --- |
 | `components/web/` | The web app: `src/ui/` primitives, `src/styles/` tokens, `src/pages/` screens |
 | `components/api/src/` | The API: auth, routes, store (SQLite), jobs, vessels, health, pdf, connectwise, integrations |
 | `components/browser-extension/` | The extension: popup, injected UI, ConnectWise page rules in `src/` |

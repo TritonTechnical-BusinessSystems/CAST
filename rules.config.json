@@ -1,0 +1,14 @@
+{
+  "tokens": {
+    "uiPaths": ["components/web/src"],
+    "package": "components/web/src/styles",
+    "globalCss": [
+      "components/web/src/styles/tokens.css",
+      "components/web/src/styles/base.css",
+      "components/web/src/styles/components.css"
+    ]
+  },
+  "gateway": {
+    "buildDigits": 3
+  }
+}

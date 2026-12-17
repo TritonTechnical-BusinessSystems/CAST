@@ -21,7 +21,7 @@ register a tracking number, the provider polls the carrier itself, you either po
 receive a webhook. Compared head to head (2026-08-13):
 
 | | 17track v2.4 | TrackingMore v4 |
-|---|---|---|
+| --- | --- | --- |
 | Carrier on register | Optional, auto-detected | **Required** (`courier_code`) — a Detect API exists as a fallback lookup |
 | ETA / predicted delivery | **None found anywhere in the schema** (checked twice) | `scheduled_delivery_date` is a real schema field (carrier-dependent, often `null`, but the slot exists) |
 | Milestone dates | Flatter field set | Structured `origin_info.milestone_date` object (`inforeceived_date`/`pickup_date`/`outfordelivery_date`/`delivery_date`/`returning_date`/`returned_date`) |
@@ -138,7 +138,7 @@ carrier's own tracking page. Canonical — see `../rules/naming-lexicon.md`.
 Live PO status list (`/procurement/purchaseorderstatuses`, sorted by `sortOrder`):
 
 | Status | `closedFlag` | `defaultClosedFlag` | Meaning for tracking |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 🔶 New | false | — | Not yet tracking — nothing's shipped |
 | 🔵 Sent to Vendor | false | — | Actively tracking |
 | 🟡 On Order | false | — | Actively tracking |
@@ -278,7 +278,7 @@ provider-pivotability requirement from `INIT-0018`.
 ## 5. Carrier code mapping (TrackingMore `courier_code`, live-verified 2026-08-13)
 
 | Triton carrier | `courier_code` |
-|---|---|
+| --- | --- |
 | ABF | `abf` |
 | Amazon | `amazon` (or `amazon-uk` for UK-origin) |
 | DHL Express | `dhl` |

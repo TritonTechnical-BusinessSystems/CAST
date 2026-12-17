@@ -1,0 +1,13 @@
+# The text says what is true now. How it came to be is in git and the decision records (F-KNW-007; ADR 0001).
+extends: existence
+message: "History wording '%s': say what is true now; the history is in git and the decision records."
+level: error
+ignorecase: true
+tokens:
+  - formerly
+  - renamed
+  - amend(?:ed|s|ment)
+  - supersede[ds]
+  - previously
+  - no longer(?! than)
+  - used to (?:be|say|mean)

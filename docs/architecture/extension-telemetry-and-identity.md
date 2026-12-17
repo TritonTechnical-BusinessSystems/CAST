@@ -51,6 +51,7 @@ company-issued, correctly-AD-joined device. Do not use this API for
 identity anywhere in this design.
 
 **Windows OS account name — via `chrome.storage.managed`:**
+
 - Same mechanism as the device identifier below, but scoped to
   `HKEY_CURRENT_USER` (not `HKEY_LOCAL_MACHINE`) under
   `Software\Policies\Google\Chrome\3rdparty\extensions\{id}\policy` (Chrome)
@@ -67,6 +68,7 @@ identity anywhere in this design.
   anything configurable inside the browser.
 
 **Device identifier — via `chrome.storage.managed`, machine-wide:**
+
 - Same `chrome.storage.managed` mechanism, scoped to `HKLM` (machine-wide,
   set once at deploy time via the existing Pulseway script, alongside the
   forcelist registry value).
@@ -107,7 +109,7 @@ Each instance check-in (interval TBD — likely shares the rules-refresh
 `chrome.alarms` cadence, §1) should report:
 
 | Field | Source |
-|---|---|
+| --- | --- |
 | Browser | `navigator.userAgent` |
 | Device identifier | `chrome.storage.managed`, `HKLM`-scoped (§2) |
 | OS account name | `chrome.storage.managed`, `HKCU`-scoped, refreshed per logon (§2) |

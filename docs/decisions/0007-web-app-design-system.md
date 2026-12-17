@@ -8,7 +8,9 @@ updated: 2026-11-18
 # ADR 0007 — CAST web app design system
 
 ## Why
+
 CAST needs a consistent UI. Two org references were studied:
+
 - **Logistics Coordinator** — Vite+React, plain CSS + `:root` tokens, light-only,
   Triton blue `#0071BC` + charcoal `#303336` rail, Open Sans + Inter. Clean, but its
   token *names* drifted (e.g. `--color-surface` vs `--color-bg-surface`).
@@ -19,6 +21,7 @@ CAST needs a consistent UI. Two org references were studied:
 The user asked to align with LC visually and apply SOC's lessons.
 
 ## Decision
+
 1. **Adopt LC's palette values** (Triton blue, charcoal rail, Open Sans + Inter) — no
    third Triton style. CAST does not use the mockup's navy/teal.
 2. **Define CAST's own token names** — intentional, semantic (job-named),
@@ -31,6 +34,7 @@ The user asked to align with LC visually and apply SOC's lessons.
    override, flipped on later.
 
 ## Consequences
+
 - (+) One Triton design language; feature screens are pure composition.
 - (+) SOC's fragmentation is structurally prevented, not just discouraged.
 - (−) `components.css` grows per primitive — acceptable (centralized, reviewed).

@@ -1,6 +1,6 @@
 ---
 status: active
-read-when: Designing or building Vessel Location Updating (INIT-0012): the AIS data source, where the key lives, the API model, the design consequences, and the built pipeline up to 2026-08-11.
+read-when: "Designing or building Vessel Location Updating (INIT-0012): the AIS data source, where the key lives, the API model, the design consequences, and the built pipeline up to 2026-08-11."
 related: [vessel-location-updating-history.md, cast-web-app-mockup.md, cast-web-app-vm-provisioning.md, ../decisions/0002-extension-never-touches-cw-credentials.md, ../rules/naming-lexicon.md]
 updated: 2026-08-18
 ---
@@ -164,7 +164,7 @@ the design consequences that follow — read before building the pipeline.
      only spins up when the engaged set exceeds 50.
      **Implementation:** `components/api/src/vessels/priority.ts`
      (`prioritizeVessels`, pure/unit-tested against 60+-candidate scenarios)
-     + `CwClient.listOpenProjectActivity()` / `listOpenTicketActivity()`
+     - `CwClient.listOpenProjectActivity()` / `listOpenTicketActivity()`
      (both `Map<companyId, ISO timestamp>`, not boolean sets — confirmed live
      that this CW instance's real Project module (`/project/projects`) is in
      active use, separate from tickets on project-named boards), wired into
@@ -267,7 +267,7 @@ writer pipeline is built end to end (not just the priority/tier-split half).
   `components/api/src/vessels/ports.csv`, sourced from
   `cristan/improved-un-locodes`' `code-list-improved.csv` (PDDL/ODbL/CC-0 —
   UN/LOCODE data is PDDL; coordinate improvements from OSM Nominatim (ODbL)
-  + Wikidata (CC-0)) — filtered from 116,075 rows (all UN/LOCODE function
+  - Wikidata (CC-0)) — filtered from 116,075 rows (all UN/LOCODE function
   types) down to 16,657 (port/maritime function only, non-deprecated status,
   valid coordinates). Nearest-neighbor by haversine distance, capped at 50nm
   ("at sea" beyond that, not a wrong port name) —

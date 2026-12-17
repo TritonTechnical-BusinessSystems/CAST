@@ -15,11 +15,13 @@ The foundation, the rules that always apply, and where to read next. Read this f
 > **Customize and extend ConnectWise so that it allows for greater functionality for Triton than is natively provided.**
 
 One private monorepo, three components developed together — see `docs/decisions/0004-monorepo-with-artifacts-only-public-surface.md`:
+
 - **CAST** (browser extension) — reshapes what users see and click. No ConnectWise credentials, ever. Source lives at `components/browser-extension/`. **Committed browser scope: Chrome + Edge** (nearly-shared Chromium build); Firefox (`INIT-0010`) and Shift (`INIT-0011`, opportunistic only) are deferred. Nothing here is ever published as source — only CI-generated build artifacts (`.crx`, update manifest, rules JSON) reach an unlisted public host, since Chrome/Edge's auto-update mechanism requires an unauthenticated-fetchable URL for those specifically, not a public repo. See `INIT-0001`.
 - **CAST web app** — centralized, web-based configuration UI for the extension above, replacing its planning-phase manual "export JSON, commit to repo" workflow. Always developed in lockstep with the extension (shared config schema). Not yet designed — see `INIT-0008`.
 - **Scheduled data-sync services** — reach into ConnectWise via its real, credentialed API. Not yet designed — see `INIT-0002`.
 
 Design laws carried over from the first component's completed design phase (full detail: `docs/architecture/browser-extension.md`, `docs/decisions/0002-*.md`):
+
 - Never store ConnectWise API credentials or secrets in client-side or publicly-hosted code. Credentials live server-side only, encrypted.
 - Prefer ConnectWise's own supported extension points (Hosted APIs, real trusted-input UI flows) over reverse-engineering internal/private protocols — the latter breaks silently on every platform upgrade.
 - Standardize per role/department rather than leaving customization to individual users — consistency is the product.
@@ -35,7 +37,7 @@ Design laws carried over from the first component's completed design phase (full
 
 ## Always-on essentials
 
-- **Naming:** never hardcode user-facing strings arbitrarily; use canonical keys from the lexicon: `docs/rules/naming-lexicon.md`.
+- **Naming:** never hardcode user-facing strings arbitrarily; use canonical keys from the naming lexicon, listed in the index below.
 - **Credentials:** ConnectWise API credentials and other secrets live server-side only, encrypted, in the web app's own settings; never in the extension, the repo or a public host (`docs/decisions/0002-extension-never-touches-cw-credentials.md`).
 - **Stability:** HELM replaces CAST once CAST's functions are folded into it; keep CAST stable and ask Matt before opening a large new CAST feature (`docs/decisions/log.md`, D-01).
 
@@ -43,13 +45,31 @@ Design laws carried over from the first component's completed design phase (full
 
 ## Index: read on demand (not all of it each session)
 
-**Tier 2: read before building anything**
-- [develop-and-deploy.md](docs/rules/develop-and-deploy.md) — machine setup, every check, release, deploy and production procedures, credentials by name. READ WHEN: setting up, running, checking, releasing or deploying.
-- [how-we-build.md](docs/rules/how-we-build.md) — the stack, the commands, the code map and shared hotspots. READ WHEN: before writing, testing or releasing any code.
-- [design-rules.md](docs/rules/design-rules.md) — the **web app design system**: tokens-only, reusable-first, no per-feature classes, no non-dynamic inline styles; the token taxonomy and the `ui/` primitive inventory (`0007`). READ WHEN: writing or reviewing ANY CAST web UI.
-- [naming-lexicon.md](docs/rules/naming-lexicon.md) — ubiquitous language; canonical object names. READ WHEN: naming anything in code, DB, API, or UI.
+Every rules file has one line here, with when to read it. `rules/` is this project's pinned copy of the project base (the owner's
+standard for every product, cited by its `F-` ids), written by a tool and never edited by hand; its index is `rules/README.md`.
+The project's own rules are in `docs/rules/`.
+
+### The project base
+
+- `rules/building.md`: Deciding to add, change or remove anything; writing, changing or reviewing any code, script, test or config; before calling work done; or running git.
+- `rules/design.md`: Before designing, building or reviewing any screen, component or style in any product, adding or changing a design token, or a token lint or token build failure.
+- `rules/documentation.md`: Writing, moving or reviewing any documentation, rule, decision record or AGENTS.md in a product, or a docs lint failure.
+- `rules/releases.md`: Landing a change, cutting a release, deciding a version bump, writing a changelog entry or release notes, or a release check failure.
+- `rules/speed.md`: Building or changing anything a person waits on (a screen, a route, a command, a job, a check, a deploy, a migration); adding a check or a gate; deleting files from a script or job; or fixing something slow, stuck or repeatedly broken.
+
+### The project's rules
+
+- `docs/rules/api.md`: Building or changing anything under components/api/: auth, routes, config, store, vessel sync.
+- `docs/rules/design-rules.md`: Writing or reviewing ANY CAST web UI — a screen, a component, or a style: the tokens, the `ui/` primitives and the rules for adding either.
+- `docs/rules/develop-and-deploy.md`: Setting up a machine to work on CAST, running it, running its checks, cutting a release, deploying, or running a production procedure.
+- `docs/rules/how-we-build.md`: Before writing, testing or releasing any code: the stack, the commands, where code lives and which paths are shared.
+- `docs/rules/naming-lexicon.md`: Naming anything in code, database, API, or UI.
+- `docs/rules/web.md`: Building or changing anything under components/web/: pages, UI primitives, styles, sign-in screen.
+
+### Everything else
 
 **Architecture** (`docs/architecture/`)
+
 - [browser-extension.md](docs/architecture/browser-extension.md) — full design/decision record for the **CAST browser extension** (role/department UI standardization, pod detection, config distribution, deployment, multi-browser scope). READ WHEN: working on that extension, or making a decision that touches it even from this repo (e.g. shared config hosting, naming).
 - [extension-telemetry-and-identity.md](docs/architecture/extension-telemetry-and-identity.md) — the extension's update-freshness banner, device/user identity mechanism, and the CAST web app's check-in catalog. READ WHEN: touching update-staleness detection, identity reporting, or the check-in catalog.
 - [cast-web-app-status.md](docs/architecture/cast-web-app-status.md) — what the web app and the extension do today, page by page. READ WHEN: asking what is built, what is live, or which pages exist.
@@ -65,12 +85,9 @@ Design laws carried over from the first component's completed design phase (full
 - [logistics-documents-behavior-spec.md](docs/architecture/logistics-documents-behavior-spec.md) — the same spec for Document generation (Commercial Invoice/Packing List): price sources, the modified-field pattern, the PDF pipeline; `INIT-0026`'s Phase 3 (built) is validated against it. READ WHEN: building/changing Logistics document generation.
 
 **Decisions** (`docs/decisions/`)
+
 - [log.md](docs/decisions/log.md) — the decision log (D-NN): each decision dated, in the owner's words, with the rules it made or changed. READ WHEN: someone says "we agreed this", or before revisiting a decision.
 - [README.md](docs/decisions/README.md) — the ADRs, one line each. READ WHEN: revisiting *why* a foundational choice was made.
-
-**Folder guides** (`docs/rules/`)
-- [api.md](docs/rules/api.md) — the API's invariants: secrets, sign-in, config validation, naming, marked stubs. READ WHEN: working under `components/api/`.
-- [web.md](docs/rules/web.md) — the web app's invariants: no secrets, the approved mockup, sign-in, naming, shared types. READ WHEN: working under `components/web/`.
 
 ---
 
@@ -78,8 +95,7 @@ Design laws carried over from the first component's completed design phase (full
 
 - `AGENTS.md` — this router.
 - `CHANGELOG.md` — every release, categorized; `RELEASE_NOTES.md` — the user-facing story per release; `build-info.json` — the version and build.
-- `docs/` — `docs/rules/` (the Tier 2 files, folder guides and the rules register), `docs/architecture/` (the design record per area) and `docs/decisions/` (the ADRs and decision log).
-- `docs/rules/develop-and-deploy.md` — set up a machine, run, check, release and deploy from this repository alone.
+- `docs/` — `docs/rules/` (the project's rules files and the rules register), `docs/architecture/` (the design record per area) and `docs/decisions/` (the ADRs and decision log).
 - `components/` — this repo's own components — real source, not references. See `docs/decisions/0004-monorepo-with-artifacts-only-public-surface.md`.
   - `components/browser-extension/` — the browser extension (a working MV3 runtime, packed with `scripts/pack-extension.sh`).
   - `components/web/` — the **CAST web app frontend** (`@cast/web`, Vite + React SPA).

@@ -1,8 +1,6 @@
 ---
-status: active
-read-when: Building or changing anything under components/api/: auth, routes, config, store, vessel sync.
+read-when: "Building or changing anything under components/api/: auth, routes, config, store, vessel sync."
 applies-to: ["components/api/**"]
-updated: 2026-12-13
 ---
 
 # CAST API — module rules

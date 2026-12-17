@@ -1,0 +1,15 @@
+// The Markdown standard for every project's documentation (the docs lint, F-KNW-021). A product's own
+// .markdownlint-cli2.jsonc at its root, when it has one, adds to or overrides this. Comments stand on their own lines.
+{
+  "config": {
+    "default": true,
+    // prose is not wrapped to a width
+    "MD013": false,
+    // the same heading under different parents (each decision's Consequences)
+    "MD024": { "siblings_only": true },
+    // Docusaurus pages may use MDX components
+    "MD033": false,
+    // frontmatter never stands in for the page's heading
+    "MD041": { "front_matter_title": "" }
+  }
+}

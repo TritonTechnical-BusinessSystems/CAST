@@ -1,6 +1,6 @@
 ---
 status: active
-read-when: Building or changing Logistics document generation (INIT-0026 Phase 3): the Commercial Invoice price-source picker, the modified-field pattern, the PDF render pipeline, the subtle business rules and the fix-or-replicate summary.
+read-when: "Building or changing Logistics document generation (INIT-0026 Phase 3): the Commercial Invoice price-source picker, the modified-field pattern, the PDF render pipeline, the subtle business rules and the fix-or-replicate summary."
 related: [logistics-packing-shipping-behavior-spec.md, connectwise-api-integration.md]
 updated: 2026-08-14
 ---
@@ -15,6 +15,7 @@ Sections 6 to 10 of the spec read from LogisticsCoordinator; sections 0 to 5 (th
 `CommercialInvoice.jsx` frontend and implicitly relied upon by whatever
 consumes the aggregated `line_items` for the PDF, since the PDF is the
 *same React component* rendered via Playwright):
+
 ```js
 function getEffectivePrice(item) {
   if (item.price_source === 'manual')        return item.manual_price
@@ -24,10 +25,12 @@ function getEffectivePrice(item) {
   return item.max_unit_price ?? item.unit_price   // default = 'max_sold'
 }
 ```
+
 Backend aggregation (`_build_ci_context` in `documents.py`) computes these
 fields **once per distinct `cw_product_id`**, aggregating across every
 physical `container_items` row for that product across the whole shipment
 (i.e. across all boxes/pallets it's split into):
+
 - `max_unit_price` — running `max()` of each row's `unit_price` (the price
   captured at pack time from the CW product's client price).
 - `avg_unit_price` — `sum(unit_price of every row with non-null price) /
@@ -47,9 +50,11 @@ physical `container_items` row for that product across the whole shipment
 
 **Setting a source via the Unit Value cell's right-click menu**
 (`setPriceSource`):
+
 ```js
 const payload = { price_source: newSource, manual_price: newSource==='manual' ? (getEffectivePrice(item) ?? null) : null }
 ```
+
 Switching **to** `manual` seeds `manual_price` with whatever the
 *currently displayed* effective value was (i.e. it "locks in" the current
 computed number as a starting point for editing) rather than opening a
@@ -58,11 +63,13 @@ blank field. Switching to any other source always clears `manual_price` to
 
 **Typing directly into the Unit Value cell**
 (`saveItemField(...,'unit_price')`):
+
 ```js
 const num = val === '' ? null : parseFloat(val)
 const price_source = num != null && !isNaN(num) ? 'manual' : 'max_sold'
 const manual_price = price_source === 'manual' ? num : null
 ```
+
 Any numeric keystroke commit switches to `manual` with that value.
 **Clearing the field entirely** resets `price_source` all the way back to
 `'max_sold'` — it does *not* restore whatever source was active before
@@ -138,6 +145,7 @@ CW" / re-sync indefinitely; the only way to clear it is the explicit
 ## 8. PDF render pipeline — "Generate"/"Export PDF"/"Post to CW"
 
 ### 8.1 Frontend trigger (`DocumentPanel.jsx`)
+
 - **Export PDF** (`exportPdf`): calls `docsApi.generatePL`/`generateCI` →
   `POST /documents/{id}/packing-list` or `/commercial-invoice` → returns a
   `DocumentOut` row (id, filename, generated_at, ...). Then constructs a
@@ -154,6 +162,7 @@ CW" / re-sync indefinitely; the only way to clear it is the explicit
   mount via the `useEffect` that calls `docsApi.list(shipment.id)`).
 
 ### 8.2 Backend generate endpoint (`generate_packing_list`/`generate_commercial_invoice` in `documents.py`)
+
 1. Builds the context (`_build_ci_context`, shared by both CI and PL
    despite the name — PL just discards most fields) purely to derive
    display strings needed for the **PDF footer** (`co_name`, `doc_ref`) —
@@ -173,6 +182,7 @@ CW" / re-sync indefinitely; the only way to clear it is the explicit
    only a ledger of "a generate action happened at time T."
 
 ### 8.3 Playwright navigate-and-wait-for-`PRINT_READY` mechanism (exact)
+
 ```python
 def render_commercial_invoice_via_react(shipment_id, footer_template):
     with sync_playwright() as p:
@@ -186,6 +196,7 @@ def render_commercial_invoice_via_react(shipment_id, footer_template):
         browser.close()
     return pdf
 ```
+
 - Navigates to the **live React app itself** through the internal
   `nginx:8080` container hostname (not localhost — this only works inside
   the Docker network), to the routes `/print/ci/:id` / `/print/pl/:id`
@@ -232,6 +243,7 @@ def render_commercial_invoice_via_react(shipment_id, footer_template):
   it (recommend: drop — no live caller).
 
 ### 8.4 Filename / document-ledger bookkeeping
+
 - `pdf_service.make_filename(shipment_id, doc_type, pdf_code)` →
   `"{shipment_id}[-{pdf_code}]-{PL|CI}.pdf"` (hyphens) — this is what's
   stored in `documents.pdf_filename` and used as the `Content-Disposition`

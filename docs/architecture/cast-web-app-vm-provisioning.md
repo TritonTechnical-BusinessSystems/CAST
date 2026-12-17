@@ -16,7 +16,7 @@ what's real on the box so it isn't rediscovered from scratch each session.
 ## 1. Identity & sizing
 
 | Field | Value |
-|---|---|
+| --- | --- |
 | Hostname | `trt-cast-01` |
 | Platform | VMware VM, Ubuntu 24.04.4 LTS (Server, minimized) |
 | vCPU / RAM | 2 vCPU / 4 GB (`nproc`=2, ~3.8 GiB usable) |
@@ -40,6 +40,7 @@ is a completely separate store nothing had ever swept. Every deploy script
 until=168h` (7-day bound, not `-a`, so the cache backing the images just built
 stays warm for the next build) — but on a host this disk-constrained, a
 recurring manual check is still worth it:
+
 ```bash
 docker system df -v
 ```
@@ -118,6 +119,7 @@ matter, not a VM config issue — the netplan config was correct all along.
 the static cutover: outbound HTTPS reachable in ~57 ms and Docker/apt egress
 paths open. This unblocked moving the VM to its permanent static address (§2),
 which the host needs for:
+
 - Docker image pulls / `apt` updates, and
 - the **Vessel Location Updating** marine-traffic API calls (`INIT-0012`).
 
@@ -153,6 +155,7 @@ internet (which this VM has), never inbound, so `cast.tritontechnical.com` stays
 private while still getting real Let's Encrypt certs.
 
 **LC's method (source of truth):**
+
 - **certbot** with the **`dns-acmedns`** authenticator (DNS-01 challenge solved via
   an acme-dns server), credentials at `/etc/letsencrypt/acmedns.ini`.
 - Renewal is automatic via the **`certbot.timer`** systemd unit
@@ -161,6 +164,7 @@ private while still getting real Let's Encrypt certs.
   `/etc/letsencrypt/live/<domain>/{fullchain,privkey}.pem`.
 
 **Replicate on `trt-cast-01`:**
+
 1. `apt install certbot python3-certbot-dns-acmedns` (LC has `certbot` +
    `python3-certbot`; add the acme-dns plugin).
 2. Register a **new** acme-dns account for `cast.tritontechnical.com` against the

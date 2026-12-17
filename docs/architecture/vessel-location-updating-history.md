@@ -45,6 +45,7 @@ whose `ev.data.constructor.name` was `Blob` — same result under the
 container's Node 22 as under Node 24, so this was never a version artifact.
 
 **Fix** (`components/api/src/vessels/aisListener.ts`):
+
 1. `ws.binaryType = "arraybuffer"` on every connection, then an explicit
    `TextDecoder` decode (text frames still accepted if the server ever sends
    one). ArrayBuffer over Blob deliberately: `Blob.text()` is async and would
@@ -119,6 +120,7 @@ shipped, which differs in specifics (a third "still show it, just distrust
 it" tier the original proposal didn't have).
 
 **Three confidence tiers, not two** (`components/api/src/vessels/confidence.ts`):
+
 - 🟢 **current** — ≤2h old (`FRESH_WINDOW_MS`).
 - 🔵 **presumed** — older, but a reasoned-safe guess: a **stationary** vessel
   (docked/anchored — NOT aground, see below) persists indefinitely; an
@@ -178,6 +180,7 @@ endpoint from `/system/timeZones` (Windows "Standard Time" names with their
 own offset/DST fields) — an early check against the wrong one, corrected
 same session. CW's list exposes no offset/DST data of its own, so matching
 can't be a name lookup:
+
 - `components/api/src/vessels/timezone.ts` hand-maps each of the 94 entries
   to one representative real IANA zone **plus approximate coordinates**
   (built from the live list, 2026-08-17).

@@ -19,6 +19,7 @@ all and is reachable only container-to-container. `20443` was chosen over the mo
 common `8443` to leave that port free for something else later.
 
 ## Topology (`docker-compose.yml`)
+
 - **docker-proxy** (`tecnativa/docker-socket-proxy`) — read-only view of the Docker
   daemon for System Health's container inventory (`INIT-0016`) and per-container
   resource-usage metrics (`components/api/src/health/metrics.ts` — CPU/memory/disk-IO/
@@ -136,6 +137,7 @@ EXCEPT `deploy-monitor`, which has its own minimal `components/deploy-monitor/.e
 (see its entry above for why).
 
 ### Updating `deploy-agent` or `deploy-monitor` — you must pass `--build`
+
 `deploy.sh` builds **only `api` and `web`**, deliberately, so it can't recreate the
 infrastructure containers mid-run. The consequence, which is easy to miss: a
 `git pull` that changes `components/deploy-agent/` or `components/deploy-monitor/`
@@ -162,6 +164,7 @@ has no in-app equivalent by design — nothing should be able to rebuild the
 container that holds the Docker socket except a human at a shell.
 
 ## nginx (`components/web/nginx.conf`)
+
 `80 → 301 https`. `443 ssl` serves the SPA (try_files fallback, immutable asset
 cache, no-store `index.html`) + proxies `/api` with a runtime `resolver` so nginx
 starts even if `api` is briefly down.
@@ -177,11 +180,13 @@ either of which would send that internal request into a TLS mismatch.
 Mirrors LogisticsCoordinator's own proven `nginx:8080` internal pattern.
 
 ## TLS — acme-dns DNS-01 (LC's exact method)
+
 Real certs need only **outbound** (available here). Interim: **self-signed** via
 `scripts/setup-tls.sh`; real-cert steps are in that script and `vm-provisioning §7`.
 Renewal: `certbot.timer`; a deploy-hook reloads nginx.
 
 ## Deploy
+
 - App dir on VM: `/opt/cast/app` (git clone via the read-only deploy key).
 - **Run `deploy.sh` as `tritonadmin`, never `sudo`** — the deploy key + its
   `github.com-cast` SSH host alias live in `tritonadmin`'s `~/.ssh`, not
@@ -201,7 +206,9 @@ Renewal: `certbot.timer`; a deploy-hook reloads nginx.
 - **Host OS patching:** enable `unattended-upgrades` for security updates.
 
 ## Backups
+
 Strong backup of all non-git runtime state (code already lives in git):
+
 - **`scripts/backup.sh`** — a **consistent (WAL-safe)** sqlite snapshot
   (better-sqlite3 online backup) + `secret.key`, `.env`, the extension signing key,
   and the acme-dns account (`/etc/letsencrypt/acmedns.json`), tarred **root-600** to
@@ -216,6 +223,7 @@ Strong backup of all non-git runtime state (code already lives in git):
   Destination TBD.
 
 ## Local development
+
 `pnpm dev` runs web (Vite HMR) + api (tsx watch) natively — the fast loop; no
 Docker needed locally (deploys build on the VM). One prerequisite: `better-sqlite3`
 is a native module, so the dev machine needs a C++ toolchain —
@@ -224,6 +232,7 @@ Docker image already includes the build deps). Symptom if missing: a `node-gyp`
 failure at `pnpm install`.
 
 ## First-time bring-up (checklist)
+
 1. `sudo mkdir -p /opt/cast && sudo chown $USER /opt/cast`
 2. clone the repo (deploy key) into `/opt/cast/app`
 3. create `components/api/.env` (`CAST_SECRET_KEY` — CW/aisstream/TrackingMore credentials live in the encrypted store, entered via the Integrations page after first bring-up, not env vars)

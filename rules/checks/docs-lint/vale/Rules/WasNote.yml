@@ -1,0 +1,9 @@
+# A "(was X)" aside keeps the old value next to the new one.
+extends: existence
+message: "'%s' keeps an old value beside the new one: state only the current one."
+level: error
+nonword: true
+tokens:
+  - '\(was\b'
+  - '[;,] was\b'
+  - '\bwas: '

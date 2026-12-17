@@ -1,6 +1,6 @@
 ---
 status: active
-read-when: Building or changing the Logistics Assembly (packing) workspace (INIT-0026 Phase 4): the data model, every modal, drag-and-drop, undo/redo, container numbering and serial bookkeeping, as LogisticsCoordinator behaves.
+read-when: "Building or changing the Logistics Assembly (packing) workspace (INIT-0026 Phase 4): the data model, every modal, drag-and-drop, undo/redo, container numbering and serial bookkeeping, as LogisticsCoordinator behaves."
 related: [logistics-documents-behavior-spec.md, connectwise-api-integration.md]
 updated: 2026-08-14
 ---
@@ -53,6 +53,7 @@ but necessary because it needs to know what to snapshot for undo).
 ## 1. Every Assembly modal
 
 ### 1.1 `PackQtyModal` (`assembly/PackQtyModal.jsx`)
+
 - **Trigger**: Space-held ("partial pack modifier") drop of a pool item onto a
   box/pallet-item-zone, or an empty-space drop, when `remaining > 1`. Set via
   `setPendingDrop({ product, targetContainerId, remaining[, dropType] })` in
@@ -80,6 +81,7 @@ but necessary because it needs to know what to snapshot for undo).
   (nothing was ever created).
 
 ### 1.2 `EmptySpaceDropModal` (inline in `AssemblyWorkspace.jsx`, ~L1812)
+
 - **Trigger**: pool item dropped in the Packing Floor canvas but not over any
   container (`!over && dragData.type==='pool-item'`), and not using the Space
   modifier (or after the modifier's qty was chosen). Also reached from the
@@ -106,6 +108,7 @@ but necessary because it needs to know what to snapshot for undo).
     does support undo/redo. (See §9.)
 
 ### 1.3 `PalletDropModal` (inline in `AssemblyWorkspace.jsx`, ~L1844)
+
 - **Trigger**: pool item dropped directly on a `pallet-target`-type droppable
   (the whole pallet card, `containerType==='pallet'`) without the Space
   modifier.
@@ -128,6 +131,7 @@ but necessary because it needs to know what to snapshot for undo).
     serial-picker step, silently omitting serial capture (worth flagging).
 
 ### 1.4 `PickingRequiredModal` (inline, ~L1880)
+
 - **Trigger**: `assertAllPicked(product, targetContainerId, qty)` returns
   false whenever a **serialized** product's
   `_serial_numbers.length < quantity` (i.e., not all units picked in CW
@@ -153,6 +157,7 @@ but necessary because it needs to know what to snapshot for undo).
   path since the gate runs *before* creation).
 
 ### 1.5 `SerialPickerModal` (`assembly/SerialPickerModal.jsx`)
+
 - **Trigger**: any pack path for a serialized product, after
   `assertAllPicked` passes (or after `PickingRequiredModal`'s "View All"
   override).
@@ -196,6 +201,7 @@ but necessary because it needs to know what to snapshot for undo).
     (appending serials) or creates a new item.
 
 ### 1.6 `PackTargetModal` (`assembly/PackTargetModal.jsx`)
+
 - **Trigger**: right-click a pool-row product → "Pack this Item…"
   (`handlePoolPack`), or the batch "Pack N items…" button from a
   multi-select in `ProductPool`. This is the **only** modal that lets you
@@ -233,6 +239,7 @@ but necessary because it needs to know what to snapshot for undo).
 - **On cancel**: `onClose`, no side effects.
 
 ### 1.7 `SplitModal` (`assembly/SplitModal.jsx`)
+
 - **Trigger**: context-menu "Split Quantity…" on a packed `ContainerItem`.
 - **2-step wizard** (internal `step` state, not two modals):
   - Step 1: qty-to-split-off numeric input, `1 <= qty <= item.quantity-1`
@@ -257,6 +264,7 @@ but necessary because it needs to know what to snapshot for undo).
     with `quantity: qty` on the target. Full undo+redo.
 
 ### 1.8 `ConfirmModal` (`assembly/ConfirmModal.jsx`) — generic yes/no
+
 - Used for: "Clear All" (clearAssembly), pallet/box deletion
   (`requestConfirm` passed down into `BoxBlock`), and (in Documents) the CI
   "Reset overrides" confirmation.
@@ -265,6 +273,7 @@ but necessary because it needs to know what to snapshot for undo).
   order).
 
 ### 1.9 `PalletDeleteModal` (inline in `PalletBlock.jsx`)
+
 - **Trigger**: clicking the trash icon in a pallet header.
 - Not a shared `Modal.jsx`-close-on-Escape flow difference — it *is* built
   on `Modal`. Shows counts: `"Pallet N contains X boxes and Y items placed
@@ -290,6 +299,7 @@ but necessary because it needs to know what to snapshot for undo).
 ## 2. Drag-and-drop system
 
 ### 2.1 Collision detector precedence (`buildCollisionDetector`, top of `AssemblyWorkspace.jsx`)
+
 ```js
 function buildCollisionDetector(args) {
   const dragType = args.active?.data?.current?.type
@@ -304,6 +314,7 @@ function buildCollisionDetector(args) {
   return palletCandidates.length ? pointerWithin({ ...args, droppableContainers: palletCandidates }) : []
 }
 ```
+
 - **Dragging a box between pallets** (`dragType === 'pallet-box'`): only
   considers `pallet-target`-typed droppables (the whole pallet card
   outline, id `pallet-target-{palletId}`), using `pointerWithin`. Nothing
@@ -326,6 +337,7 @@ function buildCollisionDetector(args) {
   the canvas) → treated as an **empty-space drop** (see 2.3).
 
 ### 2.2 `handleDragEnd` precedence walk
+
 1. Compute `isInPackingPane` (pointer bounding-box test against
    `packingPaneRef`) **before** any early return, so `DragOverlay`'s
    `dropAnimation` (`null` = snap instantly, `undefined` = animate back to
@@ -366,6 +378,7 @@ function buildCollisionDetector(args) {
      Undo+redo.
 
 ### 2.3 Space "partial-pack" modifier — exact mechanism
+
 ```js
 useEffect(() => {
   const onKey = (e) => {
@@ -379,6 +392,7 @@ useEffect(() => {
   window.addEventListener('keydown', onKey); window.addEventListener('keyup', onKey)
 }, [])
 ```
+
 - Tracked via a **ref** (`altRef`) for synchronous read inside
   `handleDragEnd` (state would lag one render), mirrored into `modActive`
   state purely for the `DragOverlay` visual (amber border + "Packing
@@ -400,6 +414,7 @@ useEffect(() => {
   pack).
 
 ### 2.4 Drag preview (`DragOverlay`)
+
 - Positioned via a custom modifier `snapTopCenterToCursor` that pins the
   overlay's top-center 8px below the cursor using the *actual rendered*
   overlay size (`overlayNodeRect`), not the dragged row's size —
@@ -415,9 +430,11 @@ useEffect(() => {
 ## 3. Undo/redo system
 
 ### 3.1 Stack entry shape
+
 ```js
 { label: string, undo: async () => void | Promise<undoFn|void>, redo: async () => Promise<undoFn> | null }
 ```
+
 - `pushUndo(label, undoFn, redoFn = null)` prepends
   `{label, undo: undoFn, redo: redoFn}` to `undoStackRef.current`, slices
   to `MAX_UNDO = 20`, mirrors into React state for render, and **clears the
@@ -443,10 +460,12 @@ useEffect(() => {
   `addItem`) doesn't necessarily reuse the deleted id.
 
 ### 3.2 `MAX_UNDO = 20`
+
 Eviction: `[entry, ...stack].slice(0, MAX_UNDO)` — oldest entries silently
 fall off the end (no warning to the user).
 
 ### 3.3 Failure handling
+
 `handleUndo`/`handleRedo` catch: on error, **both stacks are wiped
 entirely** (`undoStackRef.current=[]`, `redoStackRef.current=[]`) and
 `mutations.refresh()` (a full container re-fetch) is triggered — the app
@@ -454,13 +473,14 @@ gives up on maintaining consistent history after any failed undo/redo step
 rather than trying to partially recover.
 
 ### 3.4 Keyboard shortcuts
+
 `Ctrl/Cmd+Z` = undo, `Ctrl/Cmd+Y` or `Ctrl/Cmd+Shift+Z` = redo — ignored
 while focus is in an `INPUT`/`TEXTAREA`/`contentEditable`.
 
 ### 3.5 Coverage matrix (what has undo, what has undo+redo, what has **neither**)
 
 | Action | Undo | Redo |
-|---|---|---|
+| --- | --- | --- |
 | Add Box / Add Pallet | ✅ | ✅ |
 | Move item between containers (drag) | ✅ | ✅ |
 | Move box between pallets/standalone (drag) | ✅ | ❌ |
@@ -489,6 +509,7 @@ while focus is in an `INPUT`/`TEXTAREA`/`contentEditable`.
 ## 4. Container/box numbering — renumber algorithm
 
 Shared helper (used only by "Remove Unused"):
+
 ```js
 function computeRenumberOps(containers) {
   const ops = []
@@ -501,8 +522,10 @@ function computeRenumberOps(containers) {
   return ops
 }
 ```
+
 **Three independent numbering scopes**, each renumbered 1..N gap-free,
 sorted by current number:
+
 1. Pallets — one global sequence for the whole shipment.
 2. Standalone boxes (`parent_pallet_id == null`) — one global sequence.
 3. Boxes *within* each individual pallet — a separate sequence **per
@@ -524,6 +547,7 @@ number (equivalent net effect to a full resequence of the source scope,
 computed directly instead of via sort+reindex).
 
 **Numbering on create** (never through `computeRenumberOps`):
+
 - `nextBoxNumber()` = `max(existing standalone box numbers)+1` (0 → 1 if
   none).
 - `nextBoxNumberInPallet(palletId)` = `max(existing box numbers in that
@@ -554,6 +578,7 @@ assignedSerialsByProduct = { [cw_product_id]: Set<serial> }   // parses containe
 // shipment-wide: every serial packed for ANY product in this shipment
 allShipmentPackedSerials = Set<serial>
 ```
+
 Both are pure derivations over the live `containers` prop (no separate DB
 query) — recomputed on every containers change. Deduplication is simply
 "have we seen this serial string in any `container_items.serial_numbers`
@@ -567,6 +592,7 @@ packed under a *different* product line in this same shipment can't be
 double-selected.
 
 ### 5.2 Blocking condition for `PickingRequiredModal`
+
 ```js
 const assertAllPicked = (product, targetContainerId, qty) => {
   const pickedQty = (product._serial_numbers || []).length
@@ -576,6 +602,7 @@ const assertAllPicked = (product, targetContainerId, qty) => {
   return false
 }
 ```
+
 `_serial_numbers` is populated **server-side**
 (`GET /cw/shipment/{id}/products`) by fetching `pickingShippingDetails` for
 every product flagged serialized or already carrying `serialNumberIds`,
@@ -587,8 +614,10 @@ PackQtyModal confirm) **except** the pallet-drop "each" mode, which has no
 serialized branch at all (see §9).
 
 ### 5.3 CW-picked-serials fetch (cross-client "show all")
+
 `GET /cw/catalog/{catalog_id}/picked-serials` →
 `cw_client.get_picked_serials_for_catalog`:
+
 - Queries `/procurement/products?conditions=catalogItem/id={id}` (all
   product line items across all tickets/clients for that catalog item),
   then per product fetches `pickingShippingDetails`, keeping only records
@@ -601,4 +630,3 @@ serialized branch at all (see §9).
   company/source is what's shown.
 - Each result: `{serial, company, source}` where `source` = project name
   if the line is on a Project, else the ticket's `summary`.
-

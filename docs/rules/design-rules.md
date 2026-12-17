@@ -1,8 +1,5 @@
 ---
-status: active
-read-when: Writing or reviewing ANY CAST web UI — a screen, a component, or a style: the tokens, the `ui/` primitives and the rules for adding either.
-related: [how-we-build.md, ../decisions/0007-web-app-design-system.md, ../architecture/cast-web-app-mockup.md, naming-lexicon.md]
-updated: 2026-11-18
+read-when: "Writing or reviewing ANY CAST web UI — a screen, a component, or a style: the tokens, the `ui/` primitives and the rules for adding either."
 ---
 
 # CAST design rules — rules and inventory
@@ -13,6 +10,7 @@ governance SOC wished it had written first — SOC fragmented into six per-page 
 classes and 554 inline styles *before* it wrote the rules. We write them first.
 
 ## The rules (non-negotiable)
+
 1. **Tokens are the only source** of color/space/type (`styles/tokens.css`). Never
    hardcode a value that belongs in a token. No raw hex/px in components or features.
 2. **Reusable-first.** Every repeated UI atom is a `components/web/src/ui/` primitive.
@@ -26,12 +24,14 @@ classes and 554 inline styles *before* it wrote the rules. We write them first.
    in `:root[data-theme="dark"]`.
 
 ## Files
+
 - `styles/tokens.css` — tokens (light `:root` + dark override).
 - `styles/base.css` — reset, element defaults, a small utility set (row/col/gap/muted…).
 - `styles/components.css` — the class contracts the `ui/` primitives apply.
 - `ui/` — the React primitive library (the only way to build UI atoms) + `ui/index.ts` barrel.
 
 ## Token taxonomy
+
 - Brand: `--color-brand` `-strong` `-wash`, `--color-accent`
 - Surfaces: `--color-surface-page` `-surface` `-sunken` `-rail` `-hover`
 - Text: `--color-text` `-soft` `-muted` `-faint` `-inverse`, `--color-link`
@@ -42,6 +42,7 @@ classes and 554 inline styles *before* it wrote the rules. We write them first.
 - Layout/motion/z: `--rail-width` `--topbar-height` `--content-max`; `--ease-*`; `--z-*`
 
 ## Primitive inventory (`ui/`)
+
 `Button` · `Card`(+Header/Body/Footer) · `Badge` · `StatusDot` · `Field`(+Input/Select/Textarea/Checkbox)
 · `Table` · `EmptyState` · `PageHeader` · `Tabs` · `Gauge` · `Modal` · `Toast`(+`useToast`) · `Banner` · `Spinner`
 · `Disclosure` (collapsible header/body row + an always-visible non-clickable `subheader` zone added `v0.11.0` for content a `<button>` can't legally contain, e.g. a `<table>` — Vessel Location's history tree + write-preview) · `Icons`
@@ -60,6 +61,7 @@ per-container table rows, each with its own single-hue `Gauge`) instead, since C
 **Adding a primitive:** class in `components.css` → thin component in `ui/` → export from `ui/index.ts`.
 
 ## Adding a screen
+
 Compose primitives in a `pages/` file. `<PageHeader>` for the header; `<Card>`/`<Table>` for content;
 loading → `<Spinner>`, empty → `<EmptyState>`, errors → `<Banner tone="danger">`, feedback → `useToast()`.
 

@@ -1,8 +1,6 @@
 ---
-status: active
-read-when: Building or changing anything under components/web/: pages, UI primitives, styles, sign-in screen.
+read-when: "Building or changing anything under components/web/: pages, UI primitives, styles, sign-in screen."
 applies-to: ["components/web/**"]
-updated: 2026-12-13
 ---
 
 # CAST web (frontend) — module rules

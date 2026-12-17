@@ -10,6 +10,10 @@ Category tags: `UX · Frontend · Backend · Database · API · Integrations · 
 
 ---
 
+## v0.22.4 — build 261217001 — 2026-12-17T01:15:54Z
+### Changed
+- [Infra] The checks run from the project's own pinned copy of the project base (`rules/`), on GitHub on every push to main and every pull request; the shared kit is removed.
+
 ## v0.22.3 — build 261118001 — 2026-11-18T10:33:46Z
 ### Changed
 - [Infra] The version and build now live in `build-info.json` (was `version.json`) under the release gateway's numbering: a three-part version and a `YYMMDD###` build. The web app, API health, the deploy agent and both Dockerfiles read the new file; `scripts/bump-build.sh` is removed.

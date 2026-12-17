@@ -1,0 +1,405 @@
+{
+ "generated": "Written from the project base; never edited by hand (take or decline a rule instead).",
+ "rules": {
+  "F-BLD-001": {
+   "version": 1
+  },
+  "F-BLD-002": {
+   "version": 1
+  },
+  "F-BLD-003": {
+   "version": 1
+  },
+  "F-BLD-004": {
+   "version": 1
+  },
+  "F-BLD-005": {
+   "version": 1
+  },
+  "F-BLD-006": {
+   "version": 1
+  },
+  "F-BLD-007": {
+   "version": 1
+  },
+  "F-BLD-008": {
+   "version": 1
+  },
+  "F-BLD-009": {
+   "version": 1
+  },
+  "F-BLD-010": {
+   "version": 1
+  },
+  "F-BLD-011": {
+   "version": 1
+  },
+  "F-BLD-012": {
+   "version": 1
+  },
+  "F-BLD-013": {
+   "version": 1
+  },
+  "F-BLD-014": {
+   "version": 1
+  },
+  "F-BLD-015": {
+   "version": 1
+  },
+  "F-BLD-016": {
+   "version": 1
+  },
+  "F-BLD-017": {
+   "version": 1
+  },
+  "F-BLD-024": {
+   "version": 1
+  },
+  "F-BLD-025": {
+   "version": 1
+  },
+  "F-BLD-026": {
+   "version": 1
+  },
+  "F-BLD-027": {
+   "version": 1
+  },
+  "F-BLD-031": {
+   "version": 1
+  },
+  "F-BLD-032": {
+   "version": 1
+  },
+  "F-BLD-033": {
+   "version": 1
+  },
+  "F-BLD-034": {
+   "version": 1
+  },
+  "F-BLD-035": {
+   "version": 1
+  },
+  "F-BLD-037": {
+   "version": 1
+  },
+  "F-DES-001": {
+   "version": 1
+  },
+  "F-DES-002": {
+   "version": 1,
+   "checks": [
+    "tokens",
+    "token-build"
+   ]
+  },
+  "F-DES-003": {
+   "version": 1
+  },
+  "F-DES-004": {
+   "version": 1
+  },
+  "F-DES-005": {
+   "version": 1
+  },
+  "F-DES-006": {
+   "version": 1
+  },
+  "F-DES-007": {
+   "version": 1
+  },
+  "F-DES-008": {
+   "version": 1
+  },
+  "F-DES-009": {
+   "version": 1
+  },
+  "F-DES-010": {
+   "version": 1
+  },
+  "F-DES-011": {
+   "version": 1
+  },
+  "F-DES-012": {
+   "version": 1
+  },
+  "F-DES-013": {
+   "version": 1
+  },
+  "F-DES-014": {
+   "version": 1,
+   "checks": [
+    "tokens"
+   ]
+  },
+  "F-DES-015": {
+   "version": 1,
+   "checks": [
+    "tokens"
+   ]
+  },
+  "F-DES-016": {
+   "version": 1,
+   "checks": [
+    "tokens"
+   ]
+  },
+  "F-DES-017": {
+   "version": 1,
+   "checks": [
+    "tokens"
+   ]
+  },
+  "F-DES-018": {
+   "version": 1
+  },
+  "F-DES-019": {
+   "version": 1,
+   "checks": [
+    "tokens"
+   ]
+  },
+  "F-DES-020": {
+   "version": 1,
+   "checks": [
+    "token-build"
+   ]
+  },
+  "F-DES-021": {
+   "version": 1
+  },
+  "F-DES-022": {
+   "version": 1
+  },
+  "F-DES-023": {
+   "version": 1
+  },
+  "F-DES-024": {
+   "version": 1
+  },
+  "F-DES-025": {
+   "version": 1
+  },
+  "F-DES-026": {
+   "version": 1
+  },
+  "F-DES-027": {
+   "version": 1
+  },
+  "F-DES-028": {
+   "version": 1,
+   "checks": [
+    "tokens"
+   ]
+  },
+  "F-KNW-001": {
+   "version": 1
+  },
+  "F-KNW-002": {
+   "version": 1
+  },
+  "F-KNW-003": {
+   "version": 1
+  },
+  "F-KNW-004": {
+   "version": 1,
+   "checks": [
+    "docs"
+   ]
+  },
+  "F-KNW-005": {
+   "version": 1,
+   "checks": [
+    "docs"
+   ]
+  },
+  "F-KNW-006": {
+   "version": 1,
+   "checks": [
+    "docs"
+   ]
+  },
+  "F-KNW-007": {
+   "version": 1
+  },
+  "F-KNW-008": {
+   "version": 1
+  },
+  "F-KNW-009": {
+   "version": 1,
+   "checks": [
+    "docs"
+   ]
+  },
+  "F-KNW-010": {
+   "version": 1
+  },
+  "F-KNW-011": {
+   "version": 1
+  },
+  "F-KNW-013": {
+   "version": 1,
+   "checks": [
+    "docs"
+   ]
+  },
+  "F-KNW-014": {
+   "version": 1
+  },
+  "F-KNW-015": {
+   "version": 1
+  },
+  "F-KNW-016": {
+   "version": 1,
+   "checks": [
+    "docs"
+   ]
+  },
+  "F-KNW-017": {
+   "version": 1
+  },
+  "F-KNW-018": {
+   "version": 1
+  },
+  "F-KNW-019": {
+   "version": 1
+  },
+  "F-KNW-020": {
+   "version": 1
+  },
+  "F-KNW-021": {
+   "version": 1,
+   "checks": [
+    "docs"
+   ]
+  },
+  "F-KNW-023": {
+   "version": 1
+  },
+  "F-KNW-024": {
+   "version": 1
+  },
+  "F-KNW-025": {
+   "version": 1,
+   "checks": [
+    "docs"
+   ]
+  },
+  "F-PRJ-019": {
+   "version": 1
+  },
+  "F-REL-001": {
+   "version": 1,
+   "checks": [
+    "release"
+   ]
+  },
+  "F-REL-002": {
+   "version": 1
+  },
+  "F-REL-003": {
+   "version": 1
+  },
+  "F-REL-004": {
+   "version": 1,
+   "checks": [
+    "release"
+   ]
+  },
+  "F-REL-005": {
+   "version": 1,
+   "checks": [
+    "release"
+   ]
+  },
+  "F-REL-006": {
+   "version": 1,
+   "checks": [
+    "release"
+   ]
+  },
+  "F-REL-007": {
+   "version": 1
+  },
+  "F-REL-008": {
+   "version": 1,
+   "checks": [
+    "release"
+   ]
+  },
+  "F-REL-009": {
+   "version": 1
+  },
+  "F-REL-010": {
+   "version": 1
+  },
+  "F-REL-011": {
+   "version": 1
+  },
+  "F-SPD-001": {
+   "version": 1
+  },
+  "F-SPD-002": {
+   "version": 1
+  },
+  "F-SPD-003": {
+   "version": 1
+  },
+  "F-SPD-008": {
+   "version": 1
+  },
+  "F-SPD-011": {
+   "version": 1
+  },
+  "F-SPD-012": {
+   "version": 1
+  }
+ },
+ "files": {
+  "README.md": "28f7d3471fe77f273edc30ead4d21a5bc5b07dcf1c6db5be5ea2b5fe166defc9",
+  "building.md": "b420650040b4ce263e5bea937e53959d7fb2fe27b8fe5177c824f9fe0d258ddc",
+  "checks/baseline.mjs": "62edc266a577b78a5cf28539976f574ae3f874414be952a32d51cdda26bcb1c0",
+  "checks/check.mjs": "578416598b58dbb4d435e0959e014579ee77b0ca2fda472d4f3c45d8c3797dbf",
+  "checks/config.mjs": "268a0945b6bd42cb3033c77834f7c1ef928795fa553b7ffcefd22396b96e5287",
+  "checks/docs-lint/markdownlint.jsonc": "8bd63f9dbd7bf895642eb5f81c3bf69782730726fdcdf6f9e91bb5d960cd046d",
+  "checks/docs-lint/vale/Rules/DatedNote.yml": "dbf1e23c240292b2e21e964d84b4ff6e96ea714d180366d7f7600c8836a65ebc",
+  "checks/docs-lint/vale/Rules/History.yml": "9d0dd3aadb967ed4835b7e396828a6284d0e5f4a5b74346f49dc0e3320a6a37f",
+  "checks/docs-lint/vale/Rules/Spelling.yml": "673a5c4c5d2614b28eb50e6a116a774c3a323337b272a65f93ca811cf9f875ae",
+  "checks/docs-lint/vale/Rules/WasNote.yml": "76d8bdb42482c2b1d81ff5b2201b5e56b98a9ab1808766c41837f5bc7587f322",
+  "checks/files.mjs": "b414b4f9467b35c46b17aca3106de59c3ebd2c68b65798245d4f856b60c41087",
+  "checks/gateway/build-info.mjs": "ccec5ea1a344331ff1b6d85329813743db4ae1091c87abfabb4e4f93a8f604d4",
+  "checks/gateway/check-changelog.mjs": "8858a268b579149fd13c1a5277c5c15e3e91a47460d2b8c8d74e550c169e4275",
+  "checks/gateway/check-release-notes.mjs": "a284306d635f8901304ceb5480a4c0345be848ca8daa682a2c00acd084aedc7f",
+  "checks/gateway/check-version.mjs": "4e28a26b6f7dbe23abb05da27ae407f17b5cbc296ebebc65f7a7d564d1124e67",
+  "checks/gateway/number.mjs": "ab34093c370fa75703568a2c6222b328072ddde6331f263483de9cdf2e6ed076",
+  "checks/gateway/release-paths.mjs": "e03dc7d170896b16d01857ee07c740f385faf28d8d584981ae38a6d89434494a",
+  "checks/lint-copy.mjs": "c20ce6c9bcc795ffe8552899355925eb32a8fff4c01bc5aa4314b142de14adff",
+  "checks/lint-docs.mjs": "181d06105cfc5435ef8295a0ec9e5126a013815276ed1c52094c8313b2ac79a1",
+  "checks/lint-tokens.mjs": "9fa8f1995ac7fd21b8c230fd62f20a0c2a257b9303311a4caa02f83e3650d85c",
+  "checks/secret-scan.mjs": "cdf18dccb2604a25951ea2ab65324abe4d42f788e310023d74dcf01a9463fc31",
+  "checks/stylelint-load.mjs": "ced58a33ac7d02cd77c8e85f16aba935acbc7c740b8bb7c1096cc7748d1011dc",
+  "checks/stylelint.base.mjs": "a56ea4f291a8588dab3e533844e8985da4c0aeff9222c006fa216dae4909b7d9",
+  "checks/tokens/build.mjs": "60c96e1404bbe34ca5bc60bbd0935e0de5f00213c6a9a1985e4c931340b63d4d",
+  "checks/tokens/color.mjs": "d3c00118c57172c4749eadc3f154bba884cf2b719eb003a58cd194afa28dd974",
+  "checks/tokens/emit/contrast.mjs": "75ff47afe3b3f53cef1d5504ef32fe7489254b8d5d7c225f753e2543ff6a034d",
+  "checks/tokens/emit/css.mjs": "aa0c956c38896b205cbe196c633194c6a73dd691abfdc681fb918701a1742d76",
+  "checks/tokens/emit/manifest.mjs": "1f1e31183a1f150e4f01e89c5da13b5e4d67d76f855c4b17d3e0a6b4a72640aa",
+  "checks/tokens/emit/module.mjs": "947c5aec9bdb096c44a78cee660aa49355d052e2a2b90cf77787076ac53f38ba",
+  "checks/tokens/emit/reference.mjs": "7600b11f9e01e80cfe12aded44a1dc6b5565a698aedcddce7c0fc6b2b9c2cc64",
+  "checks/tokens/emit/shared.mjs": "5495c38fa5ce3ba95f421aedc45a1be64c1ae4e207ed4d43f1ecf99840f69e37",
+  "checks/tokens/model.mjs": "aee5cbb67d744d01296aa07f255e7339e00d339c8009578db3ce42e6cfc0e1f0",
+  "checks/tokens-lint/manifest.mjs": "1b6516c08628c5dc95d2b5873e5c00b2341c7ae9fa342d4f2f48cc8175aabbbc",
+  "checks/tokens-lint/markup.mjs": "85c2a00c06baeab1f5515312ae64c6007c8c3ff2b0c48a38139ee1eb75733700",
+  "checks/tokens-lint/native-feel-plugin.mjs": "78e738d5b25da337d4870a587ea6b140b4b1a85ca1ef3ab89391f204b833dbbb",
+  "checks/tokens-lint/stylelint-plugin.mjs": "738ec00a50bfb2fee1300e744feb40ff9dd428de2dd99fb648345cc5c8e5adea",
+  "checks/toolkit.mjs": "c98851139fb90e5f21513f39be6e86ee39a828cd05826191bf9219cb9e8bb3b1",
+  "checks/tools/index.mjs": "3145b8db58bdb784ae86a7de28e4521d50785a4de589de766fdcb67d3c048339",
+  "checks/tools/install.mjs": "f4a4ad3e7519ee983ae610ac74c3aa48e9184c48dff3368ee085a16d41068b88",
+  "checks/tools/package-lock.json": "4996b451fb790e9237f484eff6a39bb31141277af79d5fe1c3644c237e30b577",
+  "checks/tools/package.json": "4f697e7ab929ff13c296fb1fb1a25a909bc79ff774a8717833ab391793cce1d1",
+  "checks/tools/pins.json": "2ffe7a83b9c64bda8d2e00f3fe9086da2b4bac0398c192b42864a396f6553366",
+  "design.md": "7d6530d6baf5ac57cc42d1ac6f6bedf8d35dd0b77bcc0cecbe7e54ec23a0e063",
+  "documentation.md": "9c5e7b0b22bed7a891141b127ed3a54d91cd734c92e87ccfc4db9d8d1e1db64f",
+  "releases.md": "a059d7fb07812d894c8cbd084e5eef844925be2995a187887eea9d1899d2a2c3",
+  "speed.md": "4dd4ada598b9a4dcb06d816aa9938cc6f09275a6aaa3f5f99b7eb75bf5b5e51f"
+ }
+}

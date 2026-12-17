@@ -1,8 +1,6 @@
 ---
-status: active
 read-when: Setting up a machine to work on CAST, running it, running its checks, cutting a release, deploying, or running a production procedure.
 applies-to: ["package.json", "turbo.json", "docker-compose.yml", "components/*/Dockerfile", "components/web/nginx.conf", "scripts/**", "build-info.json", "CHANGELOG.md", ".githooks/**"]
-updated: 2026-12-13
 ---
 
 # Develop and deploy
@@ -28,7 +26,7 @@ in the owner's 1Password. CAST has no hosted CI: checks run on any machine and a
 
 ## The checks
 
-- `pnpm check` (`node tools/canon/check.mjs`) runs the docs and rules lints, the secret scan, the token lint and the
+- `pnpm check` (`node rules/checks/check.mjs`) runs the docs and rules lints, the secret scan, the token lint and the
   version, build-info and changelog checks. It is the same on every machine.
 - `pnpm typecheck` and `pnpm build` run through turbo; `pnpm test` runs each package's tests where it has them.
 - `pnpm install` sets git to use `.githooks/`: the commit-message hook refuses a commit that changes the product without a
@@ -37,7 +35,7 @@ in the owner's 1Password. CAST has no hosted CI: checks run on any machine and a
 ## Release and version
 
 `build-info.json` holds the version (`MAJOR.MINOR.PATCH`) and build (`YYMMDD###`). Every landing carries a `Release-note:` line;
-the version, build and `CHANGELOG.md` entry are set by `node tools/canon/gateway/number.mjs` and checked by `check-version`,
+the version, build and `CHANGELOG.md` entry are set by `node rules/checks/gateway/number.mjs` and checked by `check-version`,
 `check-release-notes` and `check-changelog` in the same folder. `RELEASE_NOTES.md` holds the user-facing story per release.
 A release is a tag `vMAJOR.MINOR.PATCH` on `main`.
 

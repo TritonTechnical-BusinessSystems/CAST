@@ -1,0 +1,32 @@
+# The project's checks (rules/checks), on GitHub's machines, on every push to main and every pull request.
+name: Checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/rules-tools
+          key: rules-tools-${{ hashFiles('rules/checks/tools/package-lock.json', 'rules/checks/tools/pins.json') }}
+      - run: node rules/checks/tools/install.mjs
+      - run: node --test scripts/lint-register.test.mjs && node scripts/lint-register.mjs
+      - name: Check
+        env:
+          BEFORE: ${{ github.event.before || github.event.pull_request.base.sha }}
+        run: |
+          if [ -n "$BEFORE" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            node rules/checks/check.mjs --base "$BEFORE"
+          else
+            node rules/checks/check.mjs
+          fi

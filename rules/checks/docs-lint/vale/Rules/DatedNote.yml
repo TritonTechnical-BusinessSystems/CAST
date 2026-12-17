@@ -1,0 +1,8 @@
+# Dated attributions and "since <date>" go stale and narrate history; the decision record holds who decided and when.
+extends: existence
+message: "Dated note '%s': the decision record holds who decided and when; the text states the rule."
+level: error
+nonword: true
+tokens:
+  - '\([^()\n]*\b\d{4}-\d{2}-\d{2}\b[^()\n]*\)'
+  - '\b(?:[Ss]ince|[Aa]s of|[Cc]hecked) \d{4}-\d{2}-\d{2}\b'

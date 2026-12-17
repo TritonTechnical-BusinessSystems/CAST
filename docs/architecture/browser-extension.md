@@ -158,6 +158,7 @@ content script**. Confirmed conclusively — do not re-attempt this
 assumption without new evidence.
 
 Viable paths evaluated:
+
 - `chrome.debugger` API (CDP-level trusted-equivalent input) — works, but
   requires the `debugger` permission and shows a persistent "this extension
   is debugging your browser" banner while attached. **Chosen approach: use
@@ -225,7 +226,6 @@ Design (not yet built):
 > force-installed via policy, Chrome/Edge auto-grant the added permission on update
 > (no user re-consent); only the Web-Store fallback path would prompt.
 
-
 1. On page load / SPA navigation (same `MutationObserver` hook as the rule
    engine), scan currently-docked pods via `pod_*` classes and diff against
    an "expected pods for this role + screen type" list (part of the rules
@@ -256,6 +256,7 @@ Design (not yet built):
   Content here (CSS selectors, role names) is low-sensitivity. No API
   credentials of any kind live in this repo or the packaged extension.
 - **Layout**:
+
   ```
   dist/cast.crx
   dist/update-manifest.xml
@@ -263,6 +264,7 @@ Design (not yet built):
   rules/rules-canary.json   (optional staged rollout; both live on `main`,
                               promoted via normal PR/diff, not branches)
   ```
+
 - **`manifest.json` must include `update_url`** pointing permanently at the
   hosted `update-manifest.xml` path — this is what Chrome actually uses for
   *subsequent* updates (the registry-set URL is only consulted for the
@@ -300,10 +302,12 @@ Design (not yet built):
 - **User-reported issues**: "Report a problem" button in the popup.
 - **Both route through a single Teams webhook**, differentiated by subject
   line prefix and body content so they're distinguishable at a glance:
+
   ```
   Subject: [Triton VM] Breakage — <role> — <domain>
      or:   [Triton VM] User report — <role> — <domain>
   ```
+
   Body includes: User (member.memberID), Role, Department, PSA domain,
   Page URL, Timestamp, and either the failed selector(s) or the user's
   typed description.
@@ -344,6 +348,7 @@ managed-storage) registry values — the browser then force-installs/updates
 automatically within minutes, no separate packaging or install path needed.
 
 **Not committed — deferred:**
+
 - **Firefox** (`INIT-0010`) — a genuinely separate effort, not shared with
   Chrome/Edge: different engine (Gecko), different package format (`.xpi`),
   mandatory Mozilla signing (unless committing to the Firefox ESR channel
@@ -472,6 +477,7 @@ untested as of this writing.
 ## 9. Open TBDs
 
 Tracked as initiatives rather than left inline — see the board (the INIT ids):
+
 - `INIT-0003` — Snooze duration options for the missing-pods banner's
   "Dismiss" control.
 - `INIT-0004` — Exact per-screen-type expected-pod list schema in the rules
@@ -516,6 +522,7 @@ browser toolbar (by the address bar) it shows simply **"CAST"** with the **Trito
 trident icon** (`INIT-0007`).
 
 **Popup (click the toolbar icon)** — a small branded modal showing:
+
 - **Detected user:** `First Last (cwMemberID)` — from the localStorage session
   read (§3): `member.fullName` (or first/last) + `member.memberID`.
 - **Position** — the CW security role (`member.roleName`).

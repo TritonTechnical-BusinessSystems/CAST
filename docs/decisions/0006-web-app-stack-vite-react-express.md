@@ -1,6 +1,6 @@
 ---
 status: active
-read-when: Choosing or changing the web app's stack: framework, backend, auth, monorepo tooling or deploy shape.
+read-when: "Choosing or changing the web app's stack: framework, backend, auth, monorepo tooling or deploy shape."
 related: [../architecture/cast-web-app-mockup.md, ../architecture/cast-web-app-vm-provisioning.md, 0004-monorepo-with-artifacts-only-public-surface.md]
 updated: 2026-11-18
 ---
@@ -8,6 +8,7 @@ updated: 2026-11-18
 # ADR 0006 — CAST web app stack: Vite + React SPA + Express API (matching org conventions)
 
 ## Why
+
 Triton's two existing projects follow one pattern, and it is **not** Next.js:
 
 - **SOC** — **Vite + React SPA** (react-router, TanStack Query, Zustand) +
@@ -21,6 +22,7 @@ Consistency across the org's projects outweighs SvelteKit's marginal
 ergonomic edges. Standardization is also CAST's own stated value.
 
 ## Decision
+
 Match the org's conventions, taking the monorepo shape from Limnode and the
 runtime/auth/deploy pattern from SOC:
 
@@ -44,6 +46,7 @@ runtime/auth/deploy pattern from SOC:
    static files by nginx, which proxies `/api` to the Express container.
 
 ## Consequences
+
 - (+) One stack across SOC, Limnode, and CAST — shared conventions, shared
   deployment patterns, no per-project context tax, a talent pool the org
   already has.
@@ -58,6 +61,7 @@ runtime/auth/deploy pattern from SOC:
   fine for an internal service, and can be swapped for a compiled build later.
 
 ## What we don't do
+
 - **SvelteKit** — a second framework the org does not use, for marginal benefit.
 - **Next.js** — the assumed incumbent, but neither existing project actually
   uses it; adopting it would still diverge from the real Vite-SPA convention.

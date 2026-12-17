@@ -42,6 +42,7 @@ Authorization: Basic base64( "{CW_COMPANY}+{CW_PUBLIC_KEY}:{CW_PRIVATE_KEY}" )
 clientId:      {CW_CLIENT_ID}          // camelCase header
 Content-Type:  application/json
 ```
+
 Note the literal `+` between company and public key, and `:` before the private
 key, all inside the base64.
 
@@ -57,15 +58,18 @@ paths (`/company/companies/{id}`). Triton company id: `tritontech` (prod),
 GET /company/companies/{id}
 → company.customFields.find(cf => cf.caption === "IMO")?.value
 ```
+
 `customFields` entry shape: `{ id: number, caption: string, value: string|number|boolean|null }`.
 Discover field ids with `GET /system/userDefinedFields`.
 
 **Query by custom-field value (server-side filter)** — the key trick for scoping
 the tracked fleet without pulling every company:
+
 ```
 GET /company/companies?customFieldConditions=caption="MMSI" AND value=""
     &conditions=status/name="Active"&pageSize=1000&page=1
 ```
+
 Paginate: loop `page`, stop when a page returns fewer than `pageSize`. Chunk any
 `id in (...)` list to ≤100 to stay under the ~8 KB URL limit.
 
@@ -76,6 +80,7 @@ PATCH /company/companies/{id}
 [ { "op": "replace", "path": "/customFields",
     "value": [ /* the WHOLE customFields array, each {id, caption, value} */ ] } ]
 ```
+
 CW requires the **entire** `customFields` array (with ids + captions), not a
 single element — so: GET the company, splice the one value, PATCH the whole
 array back. 204/empty body = success.
@@ -109,6 +114,7 @@ IMO/MMSI now.
 `CW_MMSI_FIELD_CAPTION` set accordingly.
 
 **Permission gaps — RESOLVED 2026-07-23** (role updated). Now readable:
+
 - `GET /company/companies/statuses` → 200. Statuses: `Active`, `Former Client`,
   `Credit Hold`, `Not Approved`, `Active /w Special Note`.
 - `GET /service/boards` → 200 (23 boards: `Projects`, `Monitoring`,

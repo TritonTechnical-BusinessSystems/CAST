@@ -10,7 +10,9 @@
     "dev": "turbo dev --filter=@cast/api --filter=@cast/web",
     "typecheck": "turbo typecheck",
     "test": "turbo test",
-    "check": "node tools/canon/check.mjs",
+    "check": "node scripts/lint-register.mjs && node rules/checks/check.mjs",
+    "lint:register": "node scripts/lint-register.mjs",
+    "lint:docs": "node rules/checks/lint-docs.mjs",
     "prepare": "git config core.hooksPath .githooks || true"
   },
   "devDependencies": {
